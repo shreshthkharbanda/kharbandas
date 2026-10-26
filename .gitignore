@@ -1,0 +1,16 @@
+# dependencies / build output
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# env & secrets
+.env*
+
+# vercel
+.vercel
+
+# misc
+.DS_Store
+*.log
