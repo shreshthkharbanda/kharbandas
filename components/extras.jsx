@@ -9,19 +9,78 @@ import { EmailLink } from './EmailDialog';
 
 const CAREER = [
   {
+    employer: 'LiteLLM',
+    year: '2026',
+    title: 'Multi-auth MCP infrastructure',
+    subtitle: 'built in direct engagement with customers',
+    blurb:
+      'Scoped, architected, and built multi-auth MCP infrastructure by working directly with customers. 30+ engagements, $1M+ in revenue.',
+    stats: [
+      { n: '$1M+', l: 'revenue driven' },
+      { n: '30+', l: 'customer engagements' },
+    ],
+    stack: ['mcp', 'auth', 'architecture', 'customer dev'],
+    span: true,
+  },
+  {
+    employer: 'LiteLLM',
+    year: '2026',
+    title: 'Agent identity for MCP',
+    subtitle: 'identity-aware access for production AI agents',
+    blurb:
+      'Pioneered agent identity with Okta and OAuth 2.0, so production AI agents get identity-aware access to MCP.',
+    stats: [],
+    stack: ['okta', 'oauth 2.0', 'mcp', 'agent identity'],
+  },
+  {
+    employer: 'LiteLLM',
+    year: '2026',
+    title: 'Spend analytics overhaul',
+    subtitle: 'PostgreSQL · 35× faster queries',
+    blurb:
+      'Spearheaded a spend analytics overhaul in PostgreSQL. Queries 35× faster, latency down 97% (52s → 1.5s).',
+    stats: [
+      { n: '35×', l: 'faster queries' },
+      { n: '52s→1.5s', l: 'latency · −97%' },
+    ],
+    stack: ['postgresql', 'performance', 'analytics'],
+  },
+  {
+    employer: 'LiteLLM',
+    year: '2026',
+    title: 'MCP gateway caching',
+    subtitle: 'faster tool discovery, fewer upstream calls',
+    blurb:
+      'Launched caching in the MCP gateway. Tool discovery 8× faster, upstream requests down 80%.',
+    stats: [
+      { n: '8×', l: 'faster tool discovery' },
+      { n: '−80%', l: 'upstream requests' },
+    ],
+    stack: ['mcp', 'caching', 'gateway'],
+  },
+  {
+    employer: 'LiteLLM',
+    year: '2026',
+    title: 'Real-time voice AI infrastructure',
+    subtitle: 'WebSockets · secure streaming · RBAC · billing',
+    blurb:
+      'Launched real-time voice AI infrastructure over WebSockets: secure streaming, RBAC, and billing.',
+    stats: [],
+    stack: ['websockets', 'streaming', 'rbac', 'billing'],
+  },
+  {
     employer: 'AWS Bedrock',
     year: '2025',
-    title: 'Guardrails for AI Agents',
-    subtitle: 'new public API · most recent ship',
+    title: 'AWS AgentCore Guardrails',
+    subtitle: 'safe AI agents in production · most recent AWS ship',
     blurb:
-      'A brand-new public API on Bedrock Guardrails — a safety layer specifically for AI agents, so enterprises can deploy them responsibly in production. I owned it end-to-end: scoping, design partners, cross-team alignment with science / PMs / security / adjacent services, and launch.',
+      'A safety layer for AI agents, built on fine-tuned LLMs and classifier models, so enterprises can run agents in production responsibly. I worked with 50+ customers to scope it and scale adoption, and owned it end-to-end: design partners, cross-team alignment with science / PMs / security / adjacent services, and launch.',
     stats: [
-      { n: '0→1', l: 'API launched' },
+      { n: '0→1', l: 'launched' },
+      { n: '50+', l: 'customers worked with' },
       { n: 'GA', l: 'shipped' },
-      { n: 'agents', l: 'the wedge: safe agents in prod' },
     ],
-    stack: ['python', 'typescript', 'api design', 'agent safety', 'cross-team'],
-    span: true,
+    stack: ['llms', 'classifiers', 'api design', 'agent safety', 'cross-team'],
   },
   {
     employer: 'AWS Bedrock',
@@ -44,7 +103,7 @@ const CAREER = [
     title: 'Model-agnostic integration framework',
     subtitle: 'foundation-model onboarding for Bedrock Guardrails: 17 days → 1',
     blurb:
-      'Drove part of the design and implementation of a model-agnostic integration framework for Bedrock Guardrails — the system that onboards a new foundation model so customers can use guardrails with it on Bedrock. Onboarding used to take 17 days; the framework cut it to 1, which unlocked 40+ model launches at re:Invent.',
+      'Defined and owned a model-agnostic integration framework for Bedrock Guardrails — the system that onboards a new foundation model so customers can use guardrails with it on Bedrock. Onboarding used to take 17 days; the framework cut it to 1, which unlocked 40+ model launches at re:Invent.',
     stats: [
       { n: '17→1', l: 'days to onboard a new model' },
       { n: '40+', l: 'launches @ re:Invent' },
@@ -112,16 +171,16 @@ export function Career() {
     }
     for (const g of out) {
       const years = g.items.map((i) => i.year).filter(Boolean);
-      g.range = years.length > 1
-        ? `${years[years.length - 1]} → ${years[0]}`
-        : (years[0] || '');
+      const first = years[0];
+      const last = years[years.length - 1];
+      g.range = first && last && first !== last ? `${last} → ${first}` : (first || '');
     }
     return out;
   }, []);
 
   return (
     <section className="section" id="career" data-screen-label="career" ref={wrapRef}>
-      <SectionHead sectionId="career" num="03" sigil="$ ls" title="career/launches/" meta={`${CAREER.length} highlights · ${groups.length} roles`} />
+      <SectionHead sectionId="career" num="04" sigil="$ ls" title="career/launches/" meta={`${CAREER.length} highlights · ${groups.length} roles`} />
       {groups.map((g) => (
         <div key={g.employer} className="career-group reveal">
           <div className="career-group-head">
@@ -182,7 +241,7 @@ const PROJECTS = [
     title: 'Contour',
     subtitle: 'autonomous engineering agent · built on the side at AWS',
     blurb:
-      'A long-running AI agent I built on the side that operates continuously across dev + ops workflows — planning, implementing, reviewing, and investigating with persistent memory and structured code context. Started as a personal itch, now shared infrastructure used by 25+ engineers across 3 AWS teams.',
+      'A long-running AI agent I built on the side that operates continuously across dev + ops workflows — planning, implementing, reviewing, and investigating with persistent memory and structured code context. Started as a personal itch, became shared infrastructure used by 25+ engineers across 3 AWS teams. PRs land 40% mergeable on the first revision.',
     stats: [
       { n: '25+', l: 'engineers · 3 AWS teams' },
       { n: '~25h', l: 'per week saved per user' },
@@ -199,7 +258,7 @@ const PROJECTS = [
     subtitle: 'an AI assistant who already knows you — through iMessage',
     blurb:
       'An agentic personal assistant that lives in iMessage. Handles your inbox, calendar, finances. Becomes your knowledge base — text it anything (image, video, link, voice). Suggests actions it can execute when you give permission. Everyone deserves a personal assistant.',
-    stack: ['typescript', 'llm agents', 'imessage', 'vector db'],
+    stack: ['java', 'spring boot', 'mcp', 'typescript', 'llm agents', 'imessage', 'vector db'],
   },
   {
     file: 'projects/curiosity.c',
@@ -218,7 +277,7 @@ export function Projects() {
   const fileFor = (orig) => flavor?.projectFiles?.[orig] || orig;
   return (
     <section className="section" id="projects" data-screen-label="projects" ref={wrapRef}>
-      <SectionHead sectionId="projects" num="04" sigil="$ ls" title="projects/" meta={`${PROJECTS.length} side bets · 2019—now`} />
+      <SectionHead sectionId="projects" num="05" sigil="$ ls" title="projects/" meta={`${PROJECTS.length} side bets · 2019—now`} />
       <div className="proj-grid">
         {PROJECTS.map((p) => (
           <div key={p.title} className={`proj reveal ${p.span ? 'span-2' : ''}`}>
@@ -298,7 +357,7 @@ export function Hackathons() {
   const suffix = flavor?.hackathonSuffix || '';
   return (
     <section className="section" id="hackathons" data-screen-label="hackathons" ref={wrapRef}>
-      <SectionHead sectionId="hackathons" num="05" sigil="$ ls" title="hackathons/" meta="4 wins · 2019—2023" />
+      <SectionHead sectionId="hackathons" num="06" sigil="$ ls" title="hackathons/" meta="4 wins · 2019—2023" />
       <div className="hack-rack">
         {TROPHIES.map((t, i) => (
           <div key={t.title} className="trophy reveal">
@@ -321,22 +380,19 @@ export function NextChapter() {
   useReveal(wrapRef);
   return (
     <section className="section" id="next" data-screen-label="next" ref={wrapRef}>
-      <SectionHead sectionId="next" num="06" sigil="$ cat" title="next.md" meta="forward-deployed · co-founder" />
+      <SectionHead sectionId="next" num="07" sigil="$ cat" title="next.md" meta="product engineer · co-founder" />
       <div className="pitch reveal">
-        <div className="stamp">// NOW HIRING ME</div>
-        <h2>looking for <em>the next thing</em>.</h2>
+        <div className="stamp">// LET’S TALK</div>
+        <h2>building something <em>customers actually want</em>?</h2>
         <p className="lead">
-          for two-plus years at <b>Bedrock Guardrails</b> i’ve been the
-          engineer in the room with <b>50+ enterprise customers</b> —
-          day-0 scoping, designing solutions that fit Responsible AI into their
-          production systems, helping their engineers integrate, and staying
-          point-of-contact long after the launch. it’s the closest thing
-          AWS has to a forward-deployed engineering role, and i’m looking
-          to do it full-time outside the cloud.
+          i’m a senior AI engineer at <b>LiteLLM</b>. i do my best work close
+          to the customer: talking directly, hearing the problem raw, and
+          pulling it back into the core product. if you’re building that way,
+          i want to hear about it.
         </p>
         <ul>
-          <li><b>forward-deployed engineer</b> at a fast-moving AI / agents / infra company — i’ll embed with your top customers and ship the integration their CTO will brag about</li>
-          <li><b>technical co-founder</b> for a founder with a deep wedge — i’ll build the product, the data flywheel, and the early team</li>
+          <li><b>product engineer</b> on a team where engineers talk to customers and own outcomes, not tickets</li>
+          <li><b>technical co-founder</b> for a founder with a deep wedge — i’ll build the product, the feedback loop, and the early team</li>
           <li><b>founding engineer</b> at a seed-/series-A team where the first ten hires set the company’s taste</li>
           <li><b>any role with these properties</b>: real customer contact, ownership end-to-end, distance-to-impact &lt; 1 week, AI-leveraged</li>
         </ul>
@@ -358,7 +414,7 @@ export function Contact() {
   useReveal(wrapRef);
   return (
     <section className="section" id="contact" data-screen-label="contact" ref={wrapRef}>
-      <SectionHead sectionId="contact" num="07" sigil="$ cat" title="contact.json" meta="reply within 24h" />
+      <SectionHead sectionId="contact" num="08" sigil="$ cat" title="contact.json" meta="reply within 24h" />
       <div className="contact reveal">
         <div>
           <h3>direct lines</h3>
@@ -379,7 +435,7 @@ export function Contact() {
           <h3>say hi</h3>
           <div className="signal">
             <p style={{margin:'0 0 12px'}}>
-              just hit me up. no template, no filter. tell me what you’re building, or what you wish someone would build, or just send a meme.
+              just hit me up. no template, no filter. tell me what you’re building, what your customers keep asking for, or just send a meme.
             </p>
             <p style={{margin:0,color:'var(--fg-2)',fontSize:13}}>
               i reply fast.

@@ -87,6 +87,45 @@ export function SectionHead({ num, sigil, title, meta, sectionId }) {
   );
 }
 
+export function Thesis() {
+  const wrapRef = React.useRef(null);
+  useReveal(wrapRef);
+  return (
+    <section className="section" id="thesis" data-screen-label="thesis" ref={wrapRef}>
+      <SectionHead sectionId="thesis" num="01" sigil="$ cat" title="thesis.md" meta="product-minded engineering" />
+      <div className="pitch reveal">
+        <div className="stamp">// HOW I WORK</div>
+        <h2 style={{ maxWidth: '28ch' }}>coding was never <em>the job</em>.</h2>
+        <p className="lead">
+          code is getting cheap. models write a lot of it now. good. the hard
+          part of software was never typing. it’s knowing what to build, for
+          whom, and whether it worked.
+        </p>
+        <p className="lead">
+          so the job is changing. every engineer should do more than code: sit
+          with customers, hear the problem raw, and carry it back into the
+          product. i call it <b>product-minded engineering</b>. it’s how i
+          work, and the work i enjoy most.
+        </p>
+        <ul>
+          <li><b>talk to the customer.</b> directly. no relay, no ticket telephone. you hear the hesitation before you hear the requirement.</li>
+          <li><b>pull feedback into the core product.</b> every call and every “this is weird” shapes the roadmap. it doesn’t sit in a backlog.</li>
+          <li><b>own the outcome.</b> done isn’t “merged.” done is the customer’s problem getting smaller.</li>
+          <li><b>judgment is the leverage.</b> when a prototype takes an afternoon, taste and tradeoffs decide what wins.</li>
+        </ul>
+        <div className="row">
+          <span style={{ color: 'var(--fg-2)', fontSize: 13 }}>
+            the closer you sit to the customer, the less you have to guess.
+            i’ve worked this way since i was 17: cold-calling cafés, then
+            50+ customers at AWS, then 30+ customer engagements and $1M+ in
+            revenue at LiteLLM.
+          </span>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function OriginStory() {
   const wrapRef = React.useRef(null);
   useReveal(wrapRef);
@@ -95,7 +134,7 @@ export function OriginStory() {
   const stampSuffix = (i) => flavor?.storyStamps?.[i] || '';
   return (
     <section className="section" id="story" data-screen-label="story" ref={wrapRef}>
-      <SectionHead sectionId="story" num="01" sigil="$ cat" title="story.txt" meta="origin · 2019—now" />
+      <SectionHead sectionId="story" num="02" sigil="$ cat" title="story.txt" meta="origin · 2019—now" />
       <div className="story">
         <div className="story-tick">
           <div className="yr reveal">{tick}</div>
@@ -151,6 +190,11 @@ export function OriginStory() {
               owner before i’ve ever had a business card.
             </p>
             <p>
+              the lesson sticks: <em>you can’t build the right thing from a
+              distance.</em> the people paying for it will tell you what it
+              needs, if you pick up the phone.
+            </p>
+            <p>
               then bigger fish bite: <b>COAR</b>, a political-risk consultancy
               working in conflict-affected regions. a luxury architecture firm
               designing flagship spaces for <b>Apple, Louis Vuitton, and
@@ -183,10 +227,9 @@ export function OriginStory() {
               building. i intern at <b>Chewy</b> (300% load-speed wins on a
               site serving 20M customers), at <b>Tesla</b> (rebuild the solar
               configurator; ship a national installer-finder used in 25+
-              markets), then land at <b>AWS</b> shipping features on
-              frontier-AI safety systems and quietly building an autonomous
-              engineering agent that 25+ engineers across 3 AWS teams now use
-              to ship faster.
+              markets), then land at <b>AWS</b> shipping frontier-AI safety
+              systems and quietly building an autonomous engineering agent
+              that 25+ engineers across 3 AWS teams used to ship faster.
             </p>
             <p>
               i wanted to know what “good” looked like across the
@@ -197,47 +240,55 @@ export function OriginStory() {
 
           <div className="story-block reveal">
             <div className="pin" />
-            <div className="stamp">today · aws bedrock · responsible ai <span className="stamp-vibe">{stampSuffix(4)}</span></div>
-            <h3>i’ve been the <em>customer’s engineer</em> at frontier AI.</h3>
+            <div className="stamp">today · litellm · senior ai engineer <span className="stamp-vibe">{stampSuffix(4)}</span></div>
+            <h3>i keep ending up <em>next to the customer</em>.</h3>
             <p>
-              the role on paper says “software engineer.” the role in
-              practice has been the closest thing AWS has to a
-              <em> forward-deployed engineer</em>. for two-plus years at
-              <b> Bedrock Guardrails</b> i’ve been the engineer in the room
-              with <b>50+ enterprise customers</b> — day-0 conversations
-              about what Responsible AI even means for their product, design
-              sessions to fit guardrails into their production systems,
-              hands-on integration with their engineers, and ongoing
-              point-of-contact long after launch. customers like a top US
-              investment bank, a leading market-data &amp; financial-information
-              company, a global asset manager, a 100M-user consumer fitness
-              platform, and regulated enterprises.
+              three years at <b>AWS Bedrock</b>. the title said software
+              engineer. the job was closer to product. i was the engineer in
+              the room with <b>50+ enterprise customers</b> — day-0
+              conversations about what Responsible AI even means for their
+              product, design sessions to fit guardrails into their production
+              systems, hands-on integration with their engineers, and
+              point-of-contact long after launch. what i heard went back into
+              the product. customers like a top US investment bank, a leading
+              market-data &amp; financial-information company, a global asset
+              manager, a 100M-user consumer fitness platform, and regulated
+              enterprises.
             </p>
             <p>
-              my most recent launch is a <b>new public API — a guardrail
-              for AI agents</b>. i owned it end-to-end: scoping, design partners,
-              cross-team alignment with science, PMs, security, and a half-dozen
-              adjacent service teams, and the launch. earlier, i co-led the
+              i launched <b>AWS AgentCore Guardrails</b>: fine-tuned LLMs and
+              classifiers that make AI agents safe to run in production. i
+              owned it end-to-end: scoping, design partners, cross-team
+              alignment with science, PMs, security, and a half-dozen adjacent
+              service teams, and the launch. earlier, i co-led the
               <b> Standard Tier</b> launch with two other engineers + research +
               product (+30% accuracy, +25% GPU utilization via cross-region
-              inference, 60+ languages), and helped design + build the framework
-              that onboards new foundation models so customers can use
-              guardrails with them on Bedrock — cutting onboarding from
-              <b>17 days down to 1</b> and enabling <b>40+ model launches at
-              re:Invent</b>.
+              inference, 60+ languages), and defined and owned the framework
+              that onboards new foundation models — <b>17 days down to 1</b>,
+              and <b>40+ model launches at re:Invent</b>.
+            </p>
+            <p>
+              now i’m a <b>senior AI engineer at LiteLLM</b>. same instinct.
+              <b> 30+ customer engagements</b>, scoping, architecting, and
+              building multi-auth MCP infrastructure: <b>$1M+ in revenue</b>.
+              spend analytics <b>35× faster</b> (52s → 1.5s). MCP gateway
+              caching that made tool discovery <b>8× faster</b> and cut
+              upstream requests 80%. agent identity with Okta and OAuth 2.0.
+              real-time voice AI over WebSockets.
             </p>
             <p>
               on the side i built <b>Contour</b>, an autonomous engineering
-              agent now used by <b>25+ engineers across 3 AWS teams</b>
+              agent that <b>25+ engineers across 3 AWS teams</b> used
               — ~25 hours of work a week saved per user. it started as
               a personal itch and turned into shared infrastructure.
             </p>
             <p>
-              but i miss the part where you cold-call a café. the part where
-              there’s no playbook and no headcount, just a customer and
-              a problem and you. i’m looking for that again —
-              as a <em>forward-deployed engineer</em> or <em>technical
-              co-founder</em>.
+              the through-line: a café at 17, an installer finder at tesla,
+              50+ customers at AWS, 30+ at LiteLLM. i like being close to the
+              people i’m building for. that’s where the best software comes
+              from, and i think it’s where engineering is headed. if you’re
+              building that way, as a <em>product engineer</em> or <em>technical
+              co-founder</em>, say hi.
             </p>
           </div>
         </div>
@@ -248,26 +299,46 @@ export function OriginStory() {
 
 const COMMITS = [
   {
-    hash: 'a7f2cd1', ref: 'HEAD → main', refMuted: false, head: true,
-    msg: 'feat(bedrock): launched a new API — guardrails for AI agents',
-    author: 'aws bedrock · responsible ai', when: 'jun 2023 → present',
+    hash: 'e5c18f3', ref: 'HEAD → main', refMuted: false, head: true,
+    msg: 'feat(litellm): multi-auth MCP, agent identity, voice AI → $1M+ in revenue',
+    author: 'litellm · senior ai engineer', when: 'sep 2026 → present',
+    where: '',
+    body: [
+      'Senior AI Engineer. Product engineering in the literal sense: talk to the customer, scope the problem, then build it into the platform.',
+      'Drove **$1M+ in revenue** through **30+ customer engagements**, scoping, architecting, and building multi-auth MCP infrastructure.',
+      'Spearheaded a spend analytics overhaul in PostgreSQL: queries **35× faster**, latency down **97%** (52s → 1.5s). Launched MCP gateway caching: tool discovery **8× faster**, upstream requests down **80%**.',
+      'Pioneered agent identity with Okta and OAuth 2.0, enabling identity-aware access to MCP for production AI agents. Launched real-time voice AI infrastructure over WebSockets with secure streaming, RBAC, and billing.',
+    ],
+    bullets: [
+      '**30+ customer engagements** → **$1M+ in revenue**',
+      'spend analytics: 35× faster queries, 52s → 1.5s',
+      'MCP gateway caching: 8× faster tool discovery, −80% upstream requests',
+      'agent identity with Okta + OAuth 2.0 for production AI agents',
+      'real-time voice AI infra over WebSockets: secure streaming, RBAC, billing',
+    ],
+    stack: ['python', 'postgresql', 'mcp', 'okta', 'oauth 2.0', 'websockets', 'customer dev'],
+  },
+  {
+    hash: 'a7f2cd1', ref: 'tag: aws-bedrock', refMuted: true,
+    msg: 'feat(bedrock): launched AWS AgentCore Guardrails — safe AI agents in production',
+    author: 'aws bedrock · responsible ai', when: 'jun 2023 → sep 2026',
     where: 'Seattle, WA',
     body: [
-      'I’ve spent two-plus years at **Bedrock Guardrails** where the role practically functioned like an "FDE" — though my actual title is Software Engineer II. I’ve been the engineer in the room with **50+ enterprise customers** — day-0 scoping conversations on what Responsible AI even means for their product, design sessions to fit guardrails into their production systems, hands-on integration support with their engineers, and ongoing point-of-contact for multiple enterprises post-launch. Customers like Fortune-100 financial institutions, a Fortune-50 consumer platform, and other heavily-regulated enterprises.',
-      'My most recent launch is a **new public API on Bedrock Guardrails — a guardrail for AI agents**. I owned it end-to-end: scoping, design partners, cross-team alignment with science / PMs / security / adjacent service teams, and the launch.',
-      'Earlier, I co-led the **Bedrock Guardrails Standard Tier** launch alongside two other engineers, in partnership with research and product — 30%+ accuracy gains, 25% higher GPU utilization via cross-region inference, 60+ languages — unlocking massive improvements for customers. I also drove part of the design + implementation of a **model-agnostic integration framework** for Bedrock Guardrails — the system that onboards a new foundation model so customers can use guardrails with it on Bedrock — which cut onboarding from 17 days → 1 day and enabled 40+ model launches at re:Invent.',
-      'On the side I built **Contour**, an autonomous engineering agent now used by **25+ engineers across 3 AWS teams** — saving ~25 hours of work a week per user. Started as my own itch, turned into shared infrastructure.',
+      'Three years at **Bedrock Guardrails**. My title was Software Engineer II. The job was closer to product: I was the engineer in the room with **50+ enterprise customers** — day-0 scoping on what Responsible AI means for their product, design sessions to fit guardrails into production systems, hands-on integration with their engineers, and ongoing point-of-contact after launch. Customers like Fortune-100 financial institutions, a Fortune-50 consumer platform, and other heavily-regulated enterprises. What I heard went back into what we built.',
+      'Launched **AWS AgentCore Guardrails** with fine-tuned LLMs and classifier models, working with 50+ customers to scale safe production usage of AI agents. I owned it end-to-end: scoping, design partners, cross-team alignment with science / PMs / security / adjacent service teams, and the launch.',
+      'Co-led the **Bedrock Guardrails Standard Tier** launch alongside two other engineers, in partnership with research and product — 30%+ accuracy gains, 25% higher GPU utilization via cross-region inference, 60+ languages. Defined and owned a **model-agnostic integration framework** — the system that onboards a new foundation model so customers can use guardrails with it on Bedrock — cutting onboarding from 17 days → 1 day and enabling 40+ model launches at re:Invent.',
+      'Designed a multi-endpoint slot-pooling architecture and dynamic batching for inference: **3x throughput**, **50% lower p95 latency**.',
+      'On the side I built **Contour**, an autonomous engineering agent used by **25+ engineers across 3 AWS teams** — saving ~25 hours of work a week per user. Started as my own itch, turned into shared infrastructure.',
     ],
     bullets: [
       '**50+ enterprise customers** worked with end-to-end — Fortune-100 financial institutions, Fortune-50 consumer apps, regulated enterprises',
-      'launched a **0→1 public API**: a new guardrail for AI agents',
+      'launched **AWS AgentCore Guardrails**: fine-tuned LLMs + classifiers for safe AI agents in production',
       'co-led **Bedrock Guardrails Standard Tier** w/ 2 engineers + research + product: +30% accuracy, +25% GPU utilization (cross-region inference), 60+ languages',
-      'drove part of the **model-agnostic integration framework** for Bedrock Guardrails: foundation-model onboarding 17 days → 1 day; 40+ launches at re:Invent',
-      're-architected stream buffering + evaluation → **67% faster time-to-first-token** with equivalent accuracy',
-      'tier-aware admission control with Redis + Lua → **15% higher availability** under burst load',
+      'defined and owned the **model-agnostic integration framework**: foundation-model onboarding 17 days → 1 day; 40+ launches at re:Invent',
+      'slot-pooling + dynamic batching for inference: 3x throughput, −50% p95 latency',
       'built **Contour** — autonomous agent used by 25+ engineers across 3 AWS teams; 85% root-cause accuracy on triage',
     ],
-    stack: ['python', 'typescript', 'aws bedrock', 'responsible ai', 'api design', 'customer dev', 'distributed systems'],
+    stack: ['python', 'typescript', 'aws bedrock', 'responsible ai', 'api design', 'customer dev', 'inference', 'distributed systems'],
   },
   {
     hash: '4e09a3b', ref: 'tag: tesla-energy', refMuted: true,
@@ -354,7 +425,7 @@ export function Experience() {
   const { flavor } = useVibe();
   return (
     <section className="section" id="experience" data-screen-label="experience" ref={wrapRef}>
-      <SectionHead sectionId="experience" num="02" sigil="$ git log" title="experience.log" meta="--oneline --graph" />
+      <SectionHead sectionId="experience" num="03" sigil="$ git log" title="experience.log" meta="--oneline --graph" />
       <div className="gitlog">
         {COMMITS.map((c, i) => {
           const refLabel = flavor?.commitRefs?.[c.hash] || c.ref;
@@ -380,8 +451,12 @@ export function Experience() {
                 </b>
                 <span className="sep">·</span>
                 {c.when}
-                <span className="sep">·</span>
-                {c.where}
+                {c.where && (
+                  <>
+                    <span className="sep">·</span>
+                    {c.where}
+                  </>
+                )}
               </div>
               <div className="body">
                 <div className="body-inner-wrap">

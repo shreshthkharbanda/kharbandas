@@ -7,7 +7,7 @@
 import * as React from 'react';
 import { HeroTerminal } from './terminal';
 import { useTweaks } from './tweaks-panel';
-import { OriginStory, Experience } from './sections';
+import { Thesis, OriginStory, Experience } from './sections';
 import {
   Career, Projects, Hackathons, NextChapter, Contact,
   MatrixRain, UnlockedManifesto,
@@ -51,7 +51,7 @@ const VIBES = {
     pillUser: 'shreshth@kharbanda',
     pillPath: '~/portfolio',
     pillBranch: 'main',
-    topbarCenter: '// PORTFOLIO · v2026.05',
+    topbarCenter: '// PORTFOLIO · v2026.12',
     uptimeLabel: 'uptime',
     uptimeValue: '5y 364d',
     footerHint: '// 25+ hidden commands · try fortune, cowsay hi, or autopilot',
@@ -186,13 +186,14 @@ function TopBar({ vibe }) {
 
 const RAIL_SECTIONS = [
   { id: 'hero',       label: '00' },
-  { id: 'story',      label: '01' },
-  { id: 'experience', label: '02' },
-  { id: 'career',     label: '03' },
-  { id: 'projects',   label: '04' },
-  { id: 'hackathons', label: '05' },
-  { id: 'next',       label: '06' },
-  { id: 'contact',    label: '07' },
+  { id: 'thesis',     label: '01' },
+  { id: 'story',      label: '02' },
+  { id: 'experience', label: '03' },
+  { id: 'career',     label: '04' },
+  { id: 'projects',   label: '05' },
+  { id: 'hackathons', label: '06' },
+  { id: 'next',       label: '07' },
+  { id: 'contact',    label: '08' },
 ];
 
 function SideRail() {
@@ -293,9 +294,9 @@ function HeroIdentity() {
           <div className="hero-vibe-tag">{flavor.heroSub}</div>
         )}
         <p className="sub">
-          software engineer @ AWS Bedrock. for 2+ years i’ve been the engineer in the room with <span style={{color:'var(--fg)'}}>50+ enterprise customers</span> — design, integration, point-of-contact.
+          senior AI engineer @ LiteLLM. ex-AWS Bedrock. i think engineers should do more than code.
           <br /><br />
-          looking to do that full-time as a <span style={{color:'var(--fg)'}}>forward-deployed engineer</span> or co-founder.
+          the best ones sit close to the customer and pull what they hear into the core product. that’s <span style={{color:'var(--fg)'}}>product-minded engineering</span>. it’s how i work, and the work i like most.
         </p>
       </div>
       <div className="meta">
@@ -363,6 +364,7 @@ export default function App() {
     { c: 'ask anything',  k: '✦', primary: true, hint: 'AI · talk to my bio' },
     { c: 'autopilot',  k: '$', primary: true, hint: '▶ run the auto-tour' },
     { c: 'whoami',     k: '$' },
+    { c: 'thesis',     k: '$' },
     { c: 'about',      k: '$' },
     { c: 'experience', k: '$' },
     { c: 'career',     k: '$' },
@@ -408,6 +410,7 @@ export default function App() {
           </div>
         </section>
 
+        <Thesis />
         <OriginStory />
         <Experience />
         <Career />

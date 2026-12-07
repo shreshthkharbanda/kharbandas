@@ -3,7 +3,7 @@ import Link from 'next/link';
 export const metadata = {
   title: 'shreshth kharbanda — résumé',
   description:
-    'Résumé of Shreshth Kharbanda — Software Engineer II at AWS Bedrock. Same content, both HTML and PDF.',
+    'Résumé of Shreshth Kharbanda — Senior AI Engineer at LiteLLM, previously AWS Bedrock. Same content, both HTML and PDF.',
 };
 
 const SKILLS = [
@@ -14,16 +14,26 @@ const SKILLS = [
 
 const ROLES = [
   {
+    title: 'Senior AI Engineer',
+    org: 'LiteLLM',
+    when: 'September 2026 — Present',
+    bullets: [
+      'Drove **$1M+ in revenue** through **30+ customer engagements**, scoping, architecting, and building multi-auth MCP infrastructure.',
+      'Spearheaded a spend analytics overhaul in PostgreSQL **accelerating queries 35×** and **slashing latency 97%** (52s → 1.5s).',
+      'Launched MCP gateway caching, **accelerating tool discovery 8×** and **reducing upstream requests 80%**.',
+      'Pioneered agent identity with Okta and OAuth 2.0, enabling identity-aware access to MCP for production AI agents.',
+      'Launched real-time voice AI infrastructure using WebSockets integrating secure streaming, RBAC, and billing.',
+    ],
+  },
+  {
     title: 'Software Engineer 2',
     org: 'Amazon Web Services',
-    when: 'June 2023 — Present',
+    when: 'June 2023 — September 2026',
     bullets: [
-      'Launched a new API introducing **guardrails for agents** with a tool adherence policy. Interacted with **50+ customers** to scope and drive integrations enabling safe production usage of agentic AI.',
+      'Launched **AWS AgentCore Guardrails** with fine-tuned LLMs and classifier models by working with **50+ customers** to scale safe production usage of AI agents.',
       'Launched **Bedrock Guardrails Standard Tier** in partnership with research and product driving **30%+ accuracy gains**, **25% higher GPU utilization** via cross-region inference, expansion to **60+ languages**.',
       'Defined and owned a **model-agnostic integration framework** reducing model onboarding from **17 days → 1 day** and enabling **40+ model launches** at re:Invent.',
-      'Re-architected stream buffering and evaluation improving **time-to-first-token by 67%** with equivalent accuracy.',
-      'Architected tier-aware admission control to mitigate noisy-neighbor effects during burst traffic, **improving service availability by 15%** under load shedding leveraging Redis + Lua.',
-      'Designed and implemented multi-endpoint slot-pooling architecture and dynamic batching for inference improving **throughput by 3x** and **reducing p95 latency by 50%**.',
+      'Designed and implemented a multi-endpoint slot-pooling architecture and dynamic batching for inference improving **throughput by 3x** and **reducing p95 latency by 50%**.',
     ],
   },
   {
@@ -42,7 +52,7 @@ const ROLES = [
     when: 'April 2022 — June 2023',
     bullets: [
       'Internationalized a research-backed educational social media platform with **500,000+ users** enabling scalable, privacy-compliant data collection.',
-      'Built distributed data pipelines and supervised learning models (regression + classification) to identify engagement bottlenecks and predict high-friction modules, **reducing manual analysis by 1,000+ hours**.',
+      'Built distributed data pipelines and supervised learning models to identify engagement bottlenecks and predict high-friction modules, **reducing manual analysis by 1,000+ hours**.',
     ],
   },
   {
@@ -58,13 +68,12 @@ const ROLES = [
     org: 'CodeLabs',
     when: 'June 2020 — August 2020',
     bullets: [
-      'Developed an Android misinformation-detection app using Java and REST APIs, tested with 30+ beta users.',
-      'Designed and trained a TensorFlow NLP model for bias detection achieving 77% accuracy on labeled news article data.',
+      'Developed a mis-information detection mobile app with a TensorFlow NLP model for bias detection achieving 77% accuracy.',
     ],
   },
   {
-    title: 'Founder',
-    org: 'JoDi Services',
+    title: 'Founder and CEO',
+    org: 'Jodi',
     when: 'April 2020 — June 2022',
     bullets: [
       '**Drove 25+ digital transformation projects** using React.js, React Native, Java, Node.js, Python, AWS, GCP.',
@@ -86,7 +95,7 @@ const PROJECTS = [
     blurb: 'Autonomous Engineering Agent',
     bullets: [
       'Built a long-running AI agent that operates continuously across development and operational workflows, autonomously planning work, implementing changes, reviewing code, and investigating using persistent memory and structured code context.',
-      '**Automates 25+ hours/week** and reduces on-call triage from **30 → 7 minutes** with **85% root cause accuracy**.',
+      'Automates **25+** hours/week and reduces on-call triage from **30 → 7 minutes** with **85%** root cause accuracy.',
       'Produces PRs that are **40% mergeable on first revision** and converge within ~3 iterations on average.',
     ],
   },
@@ -94,9 +103,9 @@ const PROJECTS = [
     name: 'Curiosity',
     blurb: 'Multi-Threaded Search Engine',
     bullets: [
-      'Built a search engine in C, C++ with dynamic indexing processing **10,000+ documents**.',
+      'Built a search engine in C, C++ with dynamic indexing processing 10,000+ documents.',
       'Optimized tool using multithreading, big-endian handling, and architecture-neutral data marshalling.',
-      'Enabled secure and concurrent request handling using Boost, STL to **reduce server response time by 30%**.',
+      'Enabled secure and concurrent request handling using Boost, STL to reduce server response time by **30%**.',
     ],
   },
 ];
@@ -140,7 +149,7 @@ export default function ResumePage() {
             <span className="sep">·</span>
             <a href="https://kharbandas.com" target="_blank" rel="noopener">kharbandas.com</a>
             <span className="sep">·</span>
-            <a href="https://linkedin.com/in/skharbanda" target="_blank" rel="noopener">linkedin.com/in/skharbanda</a>
+            <a href="https://linkedin.com/in/skharbanda" target="_blank" rel="noopener">linkedin.com/in/skharbanda/</a>
           </div>
         </header>
 

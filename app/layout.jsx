@@ -1,9 +1,9 @@
 import './globals.css';
 
 export const metadata = {
-  title: 'shreshth kharbanda — software engineer · forward-deployed · co-founder',
+  title: 'shreshth kharbanda — product engineer · ai infrastructure · co-founder',
   description:
-    'Shreshth Kharbanda — software engineer at AWS Bedrock building autonomous agents. Looking to forward-deploy or co-found.',
+    'Shreshth Kharbanda — senior AI engineer at LiteLLM, ex-AWS Bedrock. Product-minded engineering: close to customers, feedback pulled into the core product.',
 };
 
 export default function RootLayout({ children }) {

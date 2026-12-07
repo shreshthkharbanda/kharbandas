@@ -41,6 +41,7 @@ export const VIBE_FLAVOR = {
     heroSub: '// pivoting this portfolio every 6 months · TAM: ∞ · pre-seed → series Z',
     heroByline: 'always be closing',
     sectionMetas: {
+      thesis:     'the founder memo',
       story:      'seed → series Z',
       experience: '--graph --tip-to-tip',
       career:     'ARR > 0 highlights',
@@ -64,7 +65,8 @@ export const VIBE_FLAVOR = {
     },
     // Override git refs in the experience timeline (keyed by commit hash).
     commitRefs: {
-      a7f2cd1: 'HEAD → unicorn-track',  // current AWS gig
+      e5c18f3: 'HEAD → unicorn-track',  // current gig (LiteLLM)
+      a7f2cd1: 'tag: hooli-arc',        // AWS
       '4e09a3b': 'tag: series-A',          // Tesla
       '38bd5e9': 'tag: scale-arc',         // Chewy
       b0a1d24: 'tag: pre-pmf',           // JoDi
@@ -99,6 +101,7 @@ export const VIBE_FLAVOR = {
     heroSub: '// could this portfolio BE any more available? · the one with the engineer',
     heroByline: 'how YOU doin?',
     sectionMetas: {
+      thesis:     'the one with the opinion',
       story:      'the one with the origin',
       experience: 'the one with the git log',
       career:     'the one with the launches',
@@ -119,7 +122,8 @@ export const VIBE_FLAVOR = {
       4: '· the one with the customer',
     },
     commitRefs: {
-      a7f2cd1: 'HEAD → could-i-BE',
+      e5c18f3: 'HEAD → could-i-BE',
+      a7f2cd1: 'tag: the-one-in-vegas',
       '4e09a3b': 'tag: we-were-on-a-break',
       '38bd5e9': 'tag: smelly-cache',
       b0a1d24: 'tag: pivot',
@@ -150,6 +154,7 @@ export const VIBE_FLAVOR = {
     heroSub: '// based in NYC of the soul · F train delayed since 2003 · pizza > everything',
     heroByline: 'walk faster',
     sectionMetas: {
+      thesis:     'unsolicited advice',
       story:      'this stop: origin',
       experience: 'express train',
       career:     '$5 slice highlights',
@@ -170,7 +175,8 @@ export const VIBE_FLAVOR = {
       4: '· this stop is brooklyn',
     },
     commitRefs: {
-      a7f2cd1: 'HEAD → 7-express',
+      e5c18f3: 'HEAD → 7-express',
+      a7f2cd1: 'tag: transfer-at-14th',
       '4e09a3b': 'tag: f-train-delayed',
       '38bd5e9': 'tag: l-train-shutdown',
       b0a1d24: 'tag: bodega-grind',
