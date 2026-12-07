@@ -49,7 +49,7 @@ const ROLES = [
   {
     title: 'Research Assistant',
     org: 'University of Washington',
-    when: 'April 2022 — June 2023',
+    when: 'April 2022 — June 2024',
     bullets: [
       'Internationalized a research-backed educational social media platform with **500,000+ users** enabling scalable, privacy-compliant data collection.',
       'Built distributed data pipelines and supervised learning models to identify engagement bottlenecks and predict high-friction modules, **reducing manual analysis by 1,000+ hours**.',

@@ -260,7 +260,9 @@ export function OriginStory() {
               classifiers that make AI agents safe to run in production. i
               owned it end-to-end: scoping, design partners, cross-team
               alignment with science, PMs, security, and a half-dozen adjacent
-              service teams, and the launch. earlier, i co-led the
+              service teams, and the launch. i also had the idea for
+              <b> stateful guardrails</b> and led their design. they were
+              announced at <b>re:Invent</b>. earlier, i co-led the
               <b> Standard Tier</b> launch with two other engineers + research +
               product (+30% accuracy, +25% GPU utilization via cross-region
               inference, 60+ languages), and defined and owned the framework
@@ -277,10 +279,13 @@ export function OriginStory() {
               real-time voice AI over WebSockets.
             </p>
             <p>
-              on the side i built <b>Contour</b>, an autonomous engineering
-              agent that <b>25+ engineers across 3 AWS teams</b> used
-              — ~25 hours of work a week saved per user. it started as
-              a personal itch and turned into shared infrastructure.
+              amazon didn’t have coding agents. so i built one. i started with
+              <b> Pi</b>, wrote my own coding harness, and turned it into
+              <b> Contour</b>: an in-house software and operations factory. it
+              plans the work, writes the change, reviews the code, and
+              investigates on-call, with memory that persists. <b>25+ engineers
+              across 3 AWS teams</b> used it, saving ~25 hours a week per
+              user. nobody asked me to. it started as a personal itch.
             </p>
             <p>
               the through-line: a café at 17, an installer finder at tesla,
@@ -326,17 +331,19 @@ const COMMITS = [
     body: [
       'Three years at **Bedrock Guardrails**. My title was Software Engineer II. The job was closer to product: I was the engineer in the room with **50+ enterprise customers** — day-0 scoping on what Responsible AI means for their product, design sessions to fit guardrails into production systems, hands-on integration with their engineers, and ongoing point-of-contact after launch. Customers like Fortune-100 financial institutions, a Fortune-50 consumer platform, and other heavily-regulated enterprises. What I heard went back into what we built.',
       'Launched **AWS AgentCore Guardrails** with fine-tuned LLMs and classifier models, working with 50+ customers to scale safe production usage of AI agents. I owned it end-to-end: scoping, design partners, cross-team alignment with science / PMs / security / adjacent service teams, and the launch.',
+      'Had the idea for **stateful guardrails** and led their design. Announced at **re:Invent**.',
       'Co-led the **Bedrock Guardrails Standard Tier** launch alongside two other engineers, in partnership with research and product — 30%+ accuracy gains, 25% higher GPU utilization via cross-region inference, 60+ languages. Defined and owned a **model-agnostic integration framework** — the system that onboards a new foundation model so customers can use guardrails with it on Bedrock — cutting onboarding from 17 days → 1 day and enabling 40+ model launches at re:Invent.',
       'Designed a multi-endpoint slot-pooling architecture and dynamic batching for inference: **3x throughput**, **50% lower p95 latency**.',
-      'On the side I built **Contour**, an autonomous engineering agent used by **25+ engineers across 3 AWS teams** — saving ~25 hours of work a week per user. Started as my own itch, turned into shared infrastructure.',
+      'Amazon didn’t have coding agents, so I built one. I started with **Pi**, built my own coding harness, and turned it into **Contour**: an in-house software and operations factory. It plans work, ships changes, reviews code, and investigates on-call. **25+ engineers across 3 AWS teams** used it, saving ~25 hours of work a week per user. Started as my own itch.',
     ],
     bullets: [
       '**50+ enterprise customers** worked with end-to-end — Fortune-100 financial institutions, Fortune-50 consumer apps, regulated enterprises',
       'launched **AWS AgentCore Guardrails**: fine-tuned LLMs + classifiers for safe AI agents in production',
+      'had the idea for and led design of **stateful guardrails** — announced at re:Invent',
       'co-led **Bedrock Guardrails Standard Tier** w/ 2 engineers + research + product: +30% accuracy, +25% GPU utilization (cross-region inference), 60+ languages',
       'defined and owned the **model-agnostic integration framework**: foundation-model onboarding 17 days → 1 day; 40+ launches at re:Invent',
       'slot-pooling + dynamic batching for inference: 3x throughput, −50% p95 latency',
-      'built **Contour** — autonomous agent used by 25+ engineers across 3 AWS teams; 85% root-cause accuracy on triage',
+      'built **Contour** on Pi — an in-house software + ops factory used by 25+ engineers across 3 AWS teams; 85% root-cause accuracy on triage',
     ],
     stack: ['python', 'typescript', 'aws bedrock', 'responsible ai', 'api design', 'customer dev', 'inference', 'distributed systems'],
   },

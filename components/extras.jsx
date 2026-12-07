@@ -84,6 +84,16 @@ const CAREER = [
   },
   {
     employer: 'AWS Bedrock',
+    label: 're:invent',
+    title: 'Stateful guardrails',
+    subtitle: 'my idea · I led the design · announced at re:Invent',
+    blurb:
+      'Had the idea for stateful guardrails and led their design, from first pitch to the re:Invent announcement.',
+    stats: [],
+    stack: ['guardrails', 'agent safety', 'design lead', 're:invent'],
+  },
+  {
+    employer: 'AWS Bedrock',
     year: '2024',
     title: 'Bedrock Guardrails — Standard Tier',
     href: 'https://aws.amazon.com/blogs/machine-learning/tailor-responsible-ai-with-new-safeguard-tiers-in-amazon-bedrock-guardrails/',
@@ -170,7 +180,7 @@ export function Career() {
       byKey[key].items.push(item);
     }
     for (const g of out) {
-      const years = g.items.map((i) => i.year).filter(Boolean);
+      const years = g.items.map((i) => i.year).filter((y) => /^\d{4}$/.test(y || ''));
       const first = years[0];
       const last = years[years.length - 1];
       g.range = first && last && first !== last ? `${last} → ${first}` : (first || '');
@@ -195,7 +205,7 @@ export function Career() {
                 <div className="career-row-left">
                   <div className="career-row-meta">
                     <span className="career-row-file">{filePrefix} {titlePrefix}{p.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}{fileSuffix}</span>
-                    <span className="career-row-year">{p.year}</span>
+                    <span className="career-row-year">{p.year || p.label}</span>
                   </div>
                   <h3>
                     {p.href
@@ -239,16 +249,16 @@ const PROJECTS = [
   {
     file: 'projects/contour.ts',
     title: 'Contour',
-    subtitle: 'autonomous engineering agent · built on the side at AWS',
+    subtitle: 'amazon had no coding agents, so i built the factory',
     blurb:
-      'A long-running AI agent I built on the side that operates continuously across dev + ops workflows — planning, implementing, reviewing, and investigating with persistent memory and structured code context. Started as a personal itch, became shared infrastructure used by 25+ engineers across 3 AWS teams. PRs land 40% mergeable on the first revision.',
+      'Amazon didn’t have coding agents. I didn’t wait for one. I started with Pi, built my own coding harness, and turned it into an in-house software and operations factory: a long-running agent that plans work, implements changes, reviews code, and investigates incidents, with persistent memory and structured code context. It started as a personal itch. 25+ engineers across 3 AWS teams ended up using it. PRs land 40% mergeable on the first revision.',
     stats: [
       { n: '25+', l: 'engineers · 3 AWS teams' },
       { n: '~25h', l: 'per week saved per user' },
       { n: '30→7m', l: 'on-call triage' },
       { n: '85%', l: 'root-cause accuracy' },
     ],
-    stack: ['typescript', 'agents', 'aws bedrock', 'persistent memory', 'mcp'],
+    stack: ['pi', 'coding harness', 'agents', 'persistent memory', 'mcp'],
     span: true,
   },
   {
