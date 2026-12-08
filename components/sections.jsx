@@ -102,10 +102,10 @@ export function Thesis() {
           and whether it worked.
         </p>
         <p className="lead">
-          so the engineer’s role must evolve past code. some will grow
-          toward research. i grew toward product. my sweet spot is <b>product
-          engineering</b>: talking to customers directly, bringing what i hear
-          into the core product, and being the product manager and the
+          cheap code moved the edge. it’s in what you go deep on besides
+          code. i can only speak for me: AI made me a true <b>product
+          engineer</b>. i work right next to customers, ship fast, and take
+          bigger swings than i could alone. i’m the product manager and the
           software engineer at the same time.
         </p>
         <ul>
@@ -117,7 +117,7 @@ export function Thesis() {
         <div className="row">
           <span style={{ color: 'var(--fg-2)', fontSize: 13 }}>
             the closer you sit to the customer, the less you have to guess.
-            i’ve worked this way since i was 17: cold-calling cafés, then
+            i’ve worked this way since i was 16: cold-calling cafés, then
             50+ customers at AWS, then 30+ customer engagements and $1M+ in
             revenue at LiteLLM.
           </span>
@@ -240,7 +240,7 @@ export function OriginStory() {
 
           <div className="story-block reveal">
             <div className="pin" />
-            <div className="stamp">today · litellm · senior ai engineer <span className="stamp-vibe">{stampSuffix(4)}</span></div>
+            <div className="stamp">today · litellm · product engineer <span className="stamp-vibe">{stampSuffix(4)}</span></div>
             <h3>i keep ending up <em>next to the customer</em>.</h3>
             <p>
               three years at <b>AWS Bedrock</b>. the title said software
@@ -264,12 +264,12 @@ export function OriginStory() {
               teams</b> used it.
             </p>
             <p>
-              now i’m a <b>senior AI engineer at LiteLLM</b>. same instinct:
+              now i’m a <b>product engineer at LiteLLM</b>. same instinct:
               <b> 30+ customer engagements</b>, <b>$1M+ in revenue</b>,
               <b> 140+ merged PRs</b> in 10 weeks.
             </p>
             <p>
-              the through-line: a café at 17, 50+ customers at AWS, 30+ at
+              the through-line: a café at 16, 50+ customers at AWS, 30+ at
               LiteLLM. i do my best work close to the people i’m building for.
             </p>
           </div>

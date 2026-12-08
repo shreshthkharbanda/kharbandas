@@ -6,7 +6,7 @@ import * as React from 'react';
 import { SectionHead, useReveal } from './sections';
 import { useVibe } from './vibe';
 import { EmailLink } from './EmailDialog';
-import { GITHUB_PRS, GITHUB_PROFILE, LINKEDIN, SELECTED_PRS } from './links';
+import { GITHUB_PRS, GITHUB_PROFILE, LINKEDIN, SELECTED_PRS, AWS_AGENTCORE_GA, AWS_STATEFUL_PREVIEW } from './links';
 
 const CAREER = [
   {
@@ -77,11 +77,13 @@ const CAREER = [
   },
   {
     employer: 'AWS Bedrock',
-    year: '2025',
+    year: '2026',
     title: 'AWS AgentCore Guardrails',
-    subtitle: 'safe AI agents in production · most recent AWS ship',
+    href: AWS_AGENTCORE_GA,
+    visitLabel: 'GA announcement · jun 2026',
+    subtitle: 'safe AI agents in production · generally available',
     blurb:
-      'A safety layer for AI agents, built on fine-tuned LLMs and classifier models, so enterprises can run agents in production responsibly. I worked with 50+ customers to scope it and scale adoption, and owned it end-to-end: design partners, cross-team alignment with science / PMs / security / adjacent services, and launch.',
+      'A safety layer for AI agents, built on fine-tuned LLMs and classifier models. Guardrails check every agent action and tool call at the AgentCore gateway, outside the agent’s code. I worked with 50+ customers to scope it and scale adoption, and owned it end-to-end: design partners, cross-team alignment with science / PMs / security / adjacent services, and launch.',
     stats: [
       { n: '0→1', l: 'launched' },
       { n: '50+', l: 'customers worked with' },
@@ -93,9 +95,11 @@ const CAREER = [
     employer: 'AWS Bedrock',
     label: 're:invent',
     title: 'Stateful guardrails',
+    href: AWS_STATEFUL_PREVIEW,
+    visitLabel: 'preview announcement · nov 2026',
     subtitle: 'my idea · I led the design · announced at re:Invent',
     blurb:
-      'Had the idea for stateful guardrails and led the design. Announced at re:Invent.',
+      'Had the idea and led the design. Stateful guardrails check each request against the system prompt and the session history, not just the latest message. They catch attacks spread across turns or hidden in tool results, with fewer false alarms on normal agent instructions. In gated preview.',
     stats: [],
     stack: ['guardrails', 'agent safety', 'design lead', 're:invent'],
   },
@@ -539,7 +543,7 @@ export function UnlockedManifesto({ onClose }) {
         <div className="stamp">// CLASSIFIED · ./next/hire-me.md</div>
         <h3>here’s the short version.</h3>
         <p>
-          i’ve been the engineer closest to the customer since i was 17.
+          i’ve been the engineer closest to the customer since i was 16.
           cold calls to cafés. 50+ enterprise customers at AWS. 30+ at
           LiteLLM.
         </p>

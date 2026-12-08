@@ -2248,3 +2248,5 @@ body:has(.resume-page) .stars {
   .section-head .sigil { white-space: nowrap; }
   .section-head .meta { margin-left: 0; flex-basis: 100%; }
 }
+.hero-id .shipped a { text-decoration: none; border-bottom: 1px dashed var(--accent-d); }
+.hero-id .shipped a:hover b { color: var(--accent); }

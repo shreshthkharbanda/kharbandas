@@ -2,7 +2,7 @@ import './globals.css';
 
 const TITLE = 'shreshth kharbanda — product engineer for AI agents';
 const DESCRIPTION =
-  'Product engineer for AI agents. Senior AI engineer at LiteLLM, ex-AWS Bedrock. Built Contour, a long-running coding agent 25+ engineers used. Launched AWS AgentCore Guardrails.';
+  'Product engineer at LiteLLM. Ex-AWS Bedrock, ex-Tesla. Built Contour, a long-running coding agent 25+ engineers used. Launched AWS AgentCore Guardrails.';
 
 export const metadata = {
   metadataBase: new URL('https://kharbandas.com'),

@@ -16,7 +16,7 @@ import { AutopilotPortal } from './autopilot';
 import { VibeOverlay } from './VibeOverlay';
 import { VibeProvider, useVibe, VIBE_FLAVOR } from './vibe';
 import { EmailDialog } from './EmailDialog';
-import { GITHUB_PRS } from './links';
+import { GITHUB_PRS, AWS_AGENTCORE_GA } from './links';
 
 const ACCENTS = {
   violet:   { primary: '#a78bfa', name: 'violet' },
@@ -306,14 +306,14 @@ function HeroIdentity() {
           <div className="hero-vibe-tag">{flavor.heroSub}</div>
         )}
         <p className="sub">
-          <span style={{color:'var(--fg)'}}>product engineer for AI agents.</span> senior AI engineer @ LiteLLM. ex-AWS Bedrock.
+          <span style={{color:'var(--fg)'}}>product engineer @ LiteLLM.</span> {'ex‑AWS Bedrock. ex‑Tesla.'}
           <br /><br />
-          the engineer’s role must evolve past code. mine evolved toward product: i talk to the users, build what they need, and measure whether it worked.
+          AI made me a true product engineer. i work right next to customers, ship fast, and take bigger swings than i could alone.
         </p>
         <ul className="shipped" aria-label="shipped">
           <li><b>contour</b>: a long-running coding + ops agent i built at AWS. 25+ engineers used it.</li>
-          <li><b>agentcore guardrails</b>: safety for AI agents in production. {'0 → 1'} with 50+ customers.</li>
-          <li><b>litellm</b>: 140+ merged PRs in 10 weeks. agent identity, MCP auth, guardrails on tool calls.</li>
+          <li><a href={AWS_AGENTCORE_GA} target="_blank" rel="noopener"><b>agentcore guardrails ↗</b></a>: safety for AI agents in production. {'0 → 1'} with 50+ customers.</li>
+          <li><a href={GITHUB_PRS} target="_blank" rel="noopener"><b>litellm ↗</b></a>: 140+ merged PRs in 10 weeks. agent identity, MCP auth, guardrails on tool calls.</li>
         </ul>
       </div>
       <div className="meta">

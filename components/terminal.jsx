@@ -190,7 +190,9 @@ function makeCommands({ unlock, triggerMatrix, scrollTo, openLink, clear,
             .replace(/>/g, '&gt;')
             .replace(/"/g, '&quot;')
             .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
-            .replace(/`([^`]+)`/g, '<code class="term-code">$1</code>');
+            .replace(/`([^`]+)`/g, '<code class="term-code">$1</code>')
+            // make cited links clickable (text is already HTML-escaped above)
+            .replace(/(https:\/\/[^\s<)]+[^\s<).,])/g, '<a href="$1" target="_blank" rel="noopener">$1</a>');
           const lines = String(reply || '').split('\n').map((s) => ({
             t: 'line',
             s: '  ' + fmt(s),
@@ -220,12 +222,12 @@ function makeCommands({ unlock, triggerMatrix, scrollTo, openLink, clear,
       desc: 'short intro',
       run: () => [
         { t: 'heading', s: 'shreshth kharbanda' },
-        { t: 'line', s: '  product engineer for AI agents · senior ai engineer @ litellm · ex-aws bedrock' },
+        { t: 'line', s: '  product engineer @ litellm · ex-aws bedrock · ex-tesla' },
         { t: 'line', s: '  litellm: 30+ customer engagements · $1M+ in revenue · 140+ merged PRs in 10 weeks' },
         { t: 'line', s: '  aws: launched agentcore guardrails 0 → 1 with 50+ customers' },
         { t: 'line', s: '  aws: idea + design lead on stateful guardrails (re:invent)' },
         { t: 'line', s: '  contour: a long-running coding + ops agent · 25+ engineers used it' },
-        { t: 'accent', s: '  the engineer\'s role must evolve past code.' },
+        { t: 'accent', s: '  AI made me a true product engineer.' },
       ],
     },
     thesis: {
@@ -313,7 +315,7 @@ function makeCommands({ unlock, triggerMatrix, scrollTo, openLink, clear,
         if (/about/.test(file)) {
           return [
             { t: 'heading', s: 'about.md' },
-            { t: 'line', s: '  in march 2020 the world went indoors. i was 17, in seattle,' },
+            { t: 'line', s: '  in march 2020 the world went indoors. i was 16, in seattle,' },
             { t: 'line', s: '  fresh off winning top-15 nationally in mobile app dev. i started' },
             { t: 'line', s: '  cold-calling local cafés and salons whose doors had just closed.' },
             { t: 'accent', s: '  "i\'ll build you a site for free. you keep the customers."' },
@@ -329,7 +331,7 @@ function makeCommands({ unlock, triggerMatrix, scrollTo, openLink, clear,
             { t: 'heading', s: 'thesis.md' },
             { t: 'line', s: '  code is getting cheap. the hard part was never typing.' },
             { t: 'line', s: '  it\'s knowing what to build, for whom, and whether it worked.' },
-            { t: 'accent', s: '  the role must evolve past code. mine is product engineering: PM + SWE in one.' },
+            { t: 'accent', s: '  AI made me a true product engineer: close to customers, shipping fast, bigger swings.' },
             { t: 'dim', s: '  → `thesis` to jump to the full version.' },
           ];
         }
@@ -588,8 +590,8 @@ function makeCommands({ unlock, triggerMatrix, scrollTo, openLink, clear,
             { t: 'line',    pre: true, s: '       shreshth [--product-engineer] [--agents] [--customer <CUSTOMER>]' },
             { t: 'line',    s: '' },
             { t: 'line',    s: 'DESCRIPTION' },
-            { t: 'line',    s: '       Product engineer for AI agents. Senior AI Engineer at LiteLLM.' },
-            { t: 'line',    s: '       Ex-AWS Bedrock. Talks to users, ships the product, measures' },
+            { t: 'line',    s: '       Product engineer at LiteLLM. Ex-AWS Bedrock. Ex-Tesla.' },
+            { t: 'line',    s: '       Talks to users, ships the product, measures' },
             { t: 'line',    s: '       whether it worked. Launched AWS AgentCore Guardrails. Built' },
             { t: 'line',    s: '       Contour. Founded JoDi.' },
             { t: 'line',    s: '' },

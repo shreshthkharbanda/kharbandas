@@ -6,6 +6,12 @@ export const GITHUB_PRS =
   'https://github.com/BerriAI/litellm/pulls?q=is%3Apr+author%3Ashrey-berri+is%3Amerged';
 export const LINKEDIN = 'https://linkedin.com/in/skharbanda';
 
+// AWS "What's New" posts for launches I led.
+export const AWS_AGENTCORE_GA =
+  'https://aws.amazon.com/about-aws/whats-new/2026/06/amazon-bedrock-agentcore-policy-guardrails-generally-available/';
+export const AWS_STATEFUL_PREVIEW =
+  'https://aws.amazon.com/about-aws/whats-new/2026/11/bedrock-guardrails-stateful-guardrails-preview/';
+
 // Five merged LiteLLM PRs that show the work. Descriptions come from each
 // PR's own write-up.
 export const SELECTED_PRS = [
