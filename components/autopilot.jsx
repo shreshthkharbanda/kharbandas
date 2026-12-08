@@ -23,7 +23,7 @@ const AUTOPILOT_SCRIPT = [
   { kind: 'sub',   text: '  ⎿ Read 47 lines', delay: 70 },
   { kind: 'log',   text: '    ↳ senior ai engineer @ litellm · ex-aws bedrock', delay: 120 },
   { kind: 'log',   text: '    ↳ ex-tesla · ex-chewy · uw cs · ex-founder', delay: 120 },
-  { kind: 'log',   text: '    ↳ product-minded · customer-obsessed · ships fast', delay: 120 },
+  { kind: 'log',   text: '    ↳ product engineer · customer-obsessed · ships fast', delay: 120 },
   { kind: 'task-end', id: 1 },
   { kind: 'blank' },
 
@@ -94,7 +94,7 @@ const AUTOPILOT_SCRIPT = [
   { kind: 'log',   text: '    → product engineer where engineers talk to customers and own outcomes', delay: 120 },
   { kind: 'log',   text: '    → technical co-founder for a sharp wedge', delay: 120 },
   { kind: 'log',   text: '    → founding engineer where the first 10 hires set the company taste', delay: 120 },
-  { kind: 'log',   text: '    believes: engineers should do more than code', delay: 130 },
+  { kind: 'log',   text: '    believes: the engineer\'s role must evolve past code', delay: 130 },
   { kind: 'log',   text: '    required: real customer contact · ownership e2e · ship < 1wk', delay: 130 },
   { kind: 'task-end', id: 4 },
   { kind: 'blank' },

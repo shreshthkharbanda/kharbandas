@@ -92,7 +92,7 @@ export function Thesis() {
   useReveal(wrapRef);
   return (
     <section className="section" id="thesis" data-screen-label="thesis" ref={wrapRef}>
-      <SectionHead sectionId="thesis" num="01" sigil="$ cat" title="thesis.md" meta="product-minded engineering" />
+      <SectionHead sectionId="thesis" num="01" sigil="$ cat" title="thesis.md" meta="product engineering" />
       <div className="pitch reveal">
         <div className="stamp">// HOW I WORK</div>
         <h2 style={{ maxWidth: '28ch' }}>coding was never <em>the job</em>.</h2>
@@ -102,16 +102,17 @@ export function Thesis() {
           whom, and whether it worked.
         </p>
         <p className="lead">
-          so the job is changing. every engineer should do more than code: sit
-          with customers, hear the problem raw, and carry it back into the
-          product. i call it <b>product-minded engineering</b>. it’s how i
-          work, and the work i enjoy most.
+          so the engineer’s role has to evolve past code. some will grow
+          toward research. i grew toward product. my sweet spot is <b>product
+          engineering</b>: talking to customers directly, bringing what i hear
+          into the core product, and being the product manager and the
+          software engineer at the same time.
         </p>
         <ul>
-          <li><b>talk to the customer.</b> directly. no relay, no ticket telephone. you hear the hesitation before you hear the requirement.</li>
-          <li><b>pull feedback into the core product.</b> every call and every “this is weird” shapes the roadmap. it doesn’t sit in a backlog.</li>
+          <li><b>talk to the customer.</b> directly. you hear the hesitation before you hear the requirement.</li>
+          <li><b>bring feedback into the core product.</b> every call and every “this is weird” shapes the roadmap. it doesn’t sit in a backlog.</li>
+          <li><b>be the PM and the engineer.</b> one person holds the problem and the solution, so nothing gets lost between deciding and building.</li>
           <li><b>own the outcome.</b> done isn’t “merged.” done is the customer’s problem getting smaller.</li>
-          <li><b>judgment is the leverage.</b> when a prototype takes an afternoon, taste and tradeoffs decide what wins.</li>
         </ul>
         <div className="row">
           <span style={{ color: 'var(--fg-2)', fontSize: 13 }}>
