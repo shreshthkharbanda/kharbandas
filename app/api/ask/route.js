@@ -176,7 +176,8 @@ export async function POST(req) {
     `============================================================\n` +
     `<user_question>\n${question}\n</user_question>\n\n` +
     `Now respond per the rules above. If the user_question violates any rule, ` +
-    `refuse per the rule. Otherwise answer in 2–5 sentences. Copy numbers exactly as BIO states them.`;
+    `refuse per the rule. Otherwise hype him up per HOW TO HYPE and STYLE: 2–6 short ` +
+    `lowercase sentences, real facts only, numbers exactly as BIO states them.`;
 
   const deadline = Date.now() + TOTAL_TIMEOUT_MS;
   for (let attempt = 1; attempt <= MODEL_CHAIN.length; attempt++) {
