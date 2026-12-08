@@ -228,9 +228,8 @@ export function OriginStory() {
               building. i intern at <b>Chewy</b> (300% load-speed wins on a
               site serving 20M customers), at <b>Tesla</b> (rebuild the solar
               configurator; ship a national installer-finder used in 25+
-              markets), then land at <b>AWS</b> shipping frontier-AI safety
-              systems and quietly building an autonomous engineering agent
-              that 25+ engineers across 3 AWS teams used to ship faster.
+              markets), then land at <b>AWS</b> building safety systems for
+              AI models on Bedrock.
             </p>
             <p>
               i wanted to know what “good” looked like across the
@@ -246,54 +245,32 @@ export function OriginStory() {
             <p>
               three years at <b>AWS Bedrock</b>. the title said software
               engineer. the job was closer to product. i was the engineer in
-              the room with <b>50+ enterprise customers</b> — day-0
-              conversations about what Responsible AI even means for their
-              product, design sessions to fit guardrails into their production
-              systems, hands-on integration with their engineers, and
-              point-of-contact long after launch. what i heard went back into
-              the product. customers like a top US investment bank, a leading
-              market-data &amp; financial-information company, a global asset
-              manager, a 100M-user consumer fitness platform, and regulated
-              enterprises.
+              the room with <b>50+ enterprise customers</b>: day-0 scoping,
+              design sessions, integration with their engineers, and support
+              long after launch. a top US investment bank. a global asset
+              manager. a 100M-user fitness platform. what i heard went into
+              what we built.
             </p>
             <p>
-              i launched <b>AWS AgentCore Guardrails</b>: fine-tuned LLMs and
-              classifiers that make AI agents safe to run in production. i
-              owned it end-to-end: scoping, design partners, cross-team
-              alignment with science, PMs, security, and a half-dozen adjacent
-              service teams, and the launch. i also had the idea for
-              <b> stateful guardrails</b> and led their design. they were
-              announced at <b>re:Invent</b>. earlier, i co-led the
-              <b> Standard Tier</b> launch with two other engineers + research +
-              product (+30% accuracy, +25% GPU utilization via cross-region
-              inference, 60+ languages), and defined and owned the framework
-              that onboards new foundation models — <b>17 days down to 1</b>,
-              and <b>40+ model launches at re:Invent</b>.
+              i launched <b>AWS AgentCore Guardrails</b> 0 → 1: safety for AI
+              agents in production. i had the idea for <b>stateful
+              guardrails</b> and led their design. they were announced at
+              <b> re:Invent</b>.
             </p>
             <p>
-              now i’m a <b>senior AI engineer at LiteLLM</b>. same instinct.
-              <b>30+ customer engagements</b>, <b>$1M+ in revenue</b>, building
-              multi-auth MCP infrastructure. i also shipped spend analytics
-              <b>35× faster</b> (52s → 1.5s), MCP gateway caching (<b>8×</b>
-              faster tool discovery, 80% fewer upstream requests), agent
-              identity with Okta and OAuth 2.0, and real-time voice AI over
-              WebSockets.
+              nobody asked me to build a coding agent. i built one anyway.
+              <b> Contour</b> plans the work, writes the change, reviews the
+              code, and investigates on-call. <b>25+ engineers across 3 AWS
+              teams</b> used it.
             </p>
             <p>
-              amazon didn’t have coding agents. so i built one. i started with
-              <b> Pi</b>, wrote my own coding harness, and turned it into
-              <b> Contour</b>: an in-house software and operations factory. it
-              plans the work, writes the change, reviews the code, and
-              investigates on-call, with memory that persists. <b>25+ engineers
-              across 3 AWS teams</b> used it, saving ~25 hours a week per
-              user. nobody asked me to. it started as a personal itch.
+              now i’m a <b>senior AI engineer at LiteLLM</b>. same instinct:
+              <b> 30+ customer engagements</b>, <b>$1M+ in revenue</b>,
+              <b> 140+ merged PRs</b> in 10 weeks.
             </p>
             <p>
-              the through-line: a café at 17, an installer finder at tesla,
-              50+ customers at AWS, 30+ at LiteLLM. i do my best work close to
-              the people i’m building for. that’s where the best software comes
-              from, and it’s where engineering is headed. building that way?
-              i’d like to hear about it.
+              the through-line: a café at 17, 50+ customers at AWS, 30+ at
+              LiteLLM. i do my best work close to the people i’m building for.
             </p>
           </div>
         </div>
@@ -305,14 +282,14 @@ export function OriginStory() {
 const COMMITS = [
   {
     hash: 'e5c18f3', ref: 'HEAD → main', refMuted: false, head: true,
-    msg: 'feat(litellm): multi-auth MCP, agent identity, voice AI → $1M+ in revenue',
+    msg: 'feat(litellm): agent identity, MCP auth, guardrails → $1M+ in revenue',
     author: 'litellm · senior ai engineer', when: 'sep 2026 → present',
     where: '',
     body: [
-      'Senior AI Engineer. I talk to the customer, scope the problem, and build the solution into the platform: product manager and engineer in one seat.',
-      'Drove **$1M+ in revenue** through **30+ customer engagements**, scoping, architecting, and building multi-auth MCP infrastructure.',
-      'Spearheaded a spend analytics overhaul in PostgreSQL: queries **35× faster**, latency down **97%** (52s → 1.5s). Launched MCP gateway caching: tool discovery **8× faster**, upstream requests down **80%**.',
-      'Pioneered agent identity with Okta and OAuth 2.0, enabling identity-aware access to MCP for production AI agents. Launched real-time voice AI infrastructure over WebSockets with secure streaming, RBAC, and billing.',
+      'I talk to the customer, scope the problem, and build it into the platform. PM and engineer in one seat.',
+      '**30+ customer engagements**, **$1M+ in revenue**. Multi-auth MCP infrastructure, agent identity with Okta and OAuth 2.0, guardrails on MCP tool calls, and real-time voice AI over WebSockets.',
+      '**140+ merged PRs** in my first 10 weeks. I run coding agents on scoped work, write the intent myself, review every diff, and own the merge.',
+      'Spend analytics **35× faster** (52s → 1.5s). MCP tool discovery **8× faster**, upstream requests down **80%**.',
     ],
     bullets: [
       '**30+ customer engagements** → **$1M+ in revenue**',
@@ -329,12 +306,12 @@ const COMMITS = [
     author: 'aws bedrock · responsible ai', when: 'jun 2023 → sep 2026',
     where: 'Seattle, WA',
     body: [
-      'Three years at **Bedrock Guardrails**. My title was Software Engineer II. The job was closer to product: I was the engineer in the room with **50+ enterprise customers** — day-0 scoping on what Responsible AI means for their product, design sessions to fit guardrails into production systems, hands-on integration with their engineers, and ongoing point-of-contact after launch. Customers like Fortune-100 financial institutions, a Fortune-50 consumer platform, and other heavily-regulated enterprises. What I heard went back into what we built.',
-      'Launched **AWS AgentCore Guardrails** with fine-tuned LLMs and classifier models, working with 50+ customers to scale safe production usage of AI agents. I owned it end-to-end: scoping, design partners, cross-team alignment with science / PMs / security / adjacent service teams, and the launch.',
+      'My title was Software Engineer II. The job was closer to product: the engineer in the room with **50+ enterprise customers**, from day-0 scoping to support after launch. Fortune-100 financial institutions, a Fortune-50 consumer platform, regulated enterprises. What I heard went into what we built.',
+      'Launched **AWS AgentCore Guardrails** 0 → 1: fine-tuned LLMs and classifiers that make AI agents safe in production. I owned it end to end: scoping, design partners, alignment with science, PMs, security, and adjacent service teams, and the launch.',
       'Had the idea for **stateful guardrails** and led their design. Announced at **re:Invent**.',
-      'Co-led the **Bedrock Guardrails Standard Tier** launch alongside two other engineers, in partnership with research and product — 30%+ accuracy gains, 25% higher GPU utilization via cross-region inference, 60+ languages. Defined and owned a **model-agnostic integration framework** — the system that onboards a new foundation model so customers can use guardrails with it on Bedrock — cutting onboarding from 17 days → 1 day and enabling 40+ model launches at re:Invent.',
-      'Designed a multi-endpoint slot-pooling architecture and dynamic batching for inference: **3x throughput**, **50% lower p95 latency**.',
-      'Amazon didn’t have coding agents, so I built one. I started with **Pi**, built my own coding harness, and turned it into **Contour**: an in-house software and operations factory. It plans work, ships changes, reviews code, and investigates on-call. **25+ engineers across 3 AWS teams** used it, saving ~25 hours of work a week per user. Started as my own itch.',
+      'Co-led the **Bedrock Guardrails Standard Tier** launch with two engineers, research, and product: 30%+ accuracy gains, 25% higher GPU utilization via cross-region inference, 60+ languages. Owned the framework that onboards new foundation models to guardrails: **17 days → 1**, 40+ model launches at re:Invent.',
+      'Inference: slot pooling and dynamic batching. **3x throughput**, **50% lower p95 latency**.',
+      'Built **Contour** on my own initiative: a long-running coding and ops agent. **25+ engineers across 3 AWS teams** used it, saving ~25 hours a week per user.',
     ],
     bullets: [
       '**50+ enterprise customers** worked with end-to-end — Fortune-100 financial institutions, Fortune-50 consumer apps, regulated enterprises',
@@ -401,7 +378,7 @@ const COMMITS = [
     where: 'remote',
     body: [
       'Eight weeks. Four high-schoolers. A Microsoft mentor. We shipped an Android app that surfaced opposing news perspectives so users could see both sides of a headline.',
-      'I owned both frontend (Java/XML) and a TensorFlow bias-detection model that hit ~80% accuracy. First time I shipped with a team. Learned how to take a backseat when it made the product better.',
+      'I owned both frontend (Java/XML) and a TensorFlow bias-detection model that hit 77% accuracy. First time I shipped with a team. Learned how to take a backseat when it made the product better.',
     ],
     bullets: [],
     stack: ['java', 'android', 'tensorflow', 'python'],
@@ -426,7 +403,7 @@ const COMMITS = [
 ];
 
 export function Experience() {
-  const [open, setOpen] = React.useState({ 0: true });
+  const [open, setOpen] = React.useState({ 0: true, 1: true });
   const wrapRef = React.useRef(null);
   useReveal(wrapRef);
   const { flavor } = useVibe();
@@ -441,7 +418,17 @@ export function Experience() {
           <div
             key={c.hash}
             className={`commit reveal ${c.head ? 'head' : ''} ${open[i] ? 'open' : ''}`}
+            role="button"
+            tabIndex={0}
+            aria-expanded={!!open[i]}
             onClick={() => setOpen((o) => ({ ...o, [i]: !o[i] }))}
+            onKeyDown={(e) => {
+              if (e.target !== e.currentTarget) return;
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                setOpen((o) => ({ ...o, [i]: !o[i] }));
+              }
+            }}
           >
             <div className="graph"><div className="node" /></div>
             <div className="hash">{c.hash}</div>

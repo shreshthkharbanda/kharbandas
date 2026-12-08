@@ -16,6 +16,7 @@ import { AutopilotPortal } from './autopilot';
 import { VibeOverlay } from './VibeOverlay';
 import { VibeProvider, useVibe, VIBE_FLAVOR } from './vibe';
 import { EmailDialog } from './EmailDialog';
+import { GITHUB_PRS } from './links';
 
 const ACCENTS = {
   violet:   { primary: '#a78bfa', name: 'violet' },
@@ -224,18 +225,21 @@ function SideRail() {
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
   return (
-    <div className="rail">
+    <nav className="rail" aria-label="sections">
       {RAIL_SECTIONS.map((s) => (
-        <div
+        <button
+          type="button"
           key={s.id}
           className={'rail-item' + (active === s.id ? ' active' : '')}
           onClick={() => go(s.id)}
           title={s.id}
-        >{s.label}</div>
+          aria-label={s.id}
+          aria-current={active === s.id ? 'true' : undefined}
+        >{s.label}</button>
       ))}
       <div className="rail-spacer" />
       <div className="rail-foot">SK · 2026</div>
-    </div>
+    </nav>
   );
 }
 
@@ -264,19 +268,27 @@ function CursorGlow() {
 function CursorHud({ on }) {
   const { flavor } = useVibe();
   const [{ x, y }, setXY] = React.useState({ x: 0, y: 0 });
+  // Session seconds start at 0 on both server and client, then tick after
+  // mount. Reading performance.now() during render made the server HTML and
+  // the client disagree (React hydration error #418).
+  const [secs, setSecs] = React.useState(0);
   React.useEffect(() => {
     if (!on) return;
     const onMove = (e) => setXY({ x: e.clientX, y: e.clientY });
     window.addEventListener('mousemove', onMove);
-    return () => window.removeEventListener('mousemove', onMove);
+    const id = setInterval(() => setSecs(Math.round(performance.now() / 1000)), 1000);
+    return () => {
+      window.removeEventListener('mousemove', onMove);
+      clearInterval(id);
+    };
   }, [on]);
   if (!on) return null;
   const fmt = (n) => String(n).padStart(4, '0');
   const lbl = flavor?.cursorHudLabels || { primary: 'cursor', secondary: 'session' };
   return (
-    <div className="hud">
+    <div className="hud" aria-hidden="true">
       <div>{lbl.primary} [<b>{fmt(x)}</b>, <b>{fmt(y)}</b>]</div>
-      <div>{lbl.secondary} · <b>{Math.round(performance.now() / 1000)}s</b></div>
+      <div>{lbl.secondary} · <b>{secs}s</b></div>
     </div>
   );
 }
@@ -294,16 +306,22 @@ function HeroIdentity() {
           <div className="hero-vibe-tag">{flavor.heroSub}</div>
         )}
         <p className="sub">
-          senior AI engineer @ LiteLLM. ex-AWS Bedrock. the engineer’s role must evolve past code.
+          <span style={{color:'var(--fg)'}}>product engineer for AI agents.</span> senior AI engineer @ LiteLLM. ex-AWS Bedrock.
           <br /><br />
-          i found my sweet spot in <span style={{color:'var(--fg)'}}>product engineering</span>: talking to customers directly, bringing their feedback into the core product, and being the product manager and the software engineer at once.
+          the engineer’s role must evolve past code. mine evolved toward product: i talk to the users, build what they need, and measure whether it worked.
         </p>
+        <ul className="shipped" aria-label="shipped">
+          <li><b>contour</b>: a long-running coding + ops agent i built at AWS. 25+ engineers used it.</li>
+          <li><b>agentcore guardrails</b>: safety for AI agents in production. {'0 → 1'} with 50+ customers.</li>
+          <li><b>litellm</b>: 140+ merged PRs in 10 weeks. agent identity, MCP auth, guardrails on tool calls.</li>
+        </ul>
       </div>
       <div className="meta">
-        <b>status</b><span className="v">open to founder-track roles</span>
+        <b>status</b><span className="v">open to product engineer roles</span>
         <b>based</b><span className="v">Seattle, WA</span>
         <b>email</b><span className="v">shreshthkharbanda1@gmail.com</span>
         <b>cell</b><span className="v">(404) 510-6272</span>
+        <b>github</b><span className="v"><a href={GITHUB_PRS} target="_blank" rel="noopener" style={{color:'var(--accent)',textDecoration:'none',borderBottom:'1px dashed var(--accent-d)'}}>140+ merged PRs ↗</a></span>
         <b>résumé</b><span className="v"><a href="/resume" style={{color:'var(--accent)',textDecoration:'none',borderBottom:'1px dashed var(--accent-d)'}}>view ↗</a></span>
         {flavor.heroByline && (
           <>
@@ -371,7 +389,7 @@ export default function App() {
     { c: 'projects',   k: '$' },
     { c: 'resume',     k: '$' },
     { c: 'contact',    k: '$' },
-    { c: 'sudo cofound', k: '#' },
+    { c: 'sudo hire', k: '#' },
     ...(flavor.cmdChipsExtra || []),
   ];
 

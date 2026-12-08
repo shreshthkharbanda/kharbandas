@@ -11,8 +11,8 @@
   --line-3:    rgba(170, 200, 240, 0.30);
   --fg:        #dde6f4;
   --fg-1:      #a3aec5;
-  --fg-2:      #6a7591;
-  --fg-3:      #424d68;
+  --fg-2:      #7d89a6; /* 5.7:1 on --bg (was 4.3) */
+  --fg-3:      #646f8c; /* 4.0:1 on --bg (was 2.4) */
   --accent:    #a78bfa;
   --accent-d:  rgba(167, 139, 250, 0.55);
   --accent-dd: rgba(167, 139, 250, 0.18);
@@ -2199,3 +2199,52 @@ body:has(.resume-page) .stars {
 }
 .term-body::-webkit-scrollbar { width: 8px; height: 8px; }
 .term-body::-webkit-scrollbar-thumb { background: var(--line-3); border-radius: 4px; }
+
+/* ── 2026-12 refresh ───────────────────────────────────────────────────── */
+
+/* rail items are buttons now (keyboard + screen readers). :where() keeps this
+   reset at zero specificity so the .rail-item rules above still win. */
+:where(button.rail-item) {
+  background: none; padding: 0; margin: 0;
+  font-family: inherit; line-height: inherit;
+}
+.rail-item:focus-visible,
+.commit:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* hero: what i've shipped, on the first screen */
+.hero-id .shipped {
+  list-style: none; padding: 0; margin: 16px 0 0;
+  display: grid; gap: 6px;
+  font-size: 13px; color: var(--fg-1);
+  max-width: 64ch;
+}
+.hero-id .shipped li { padding-left: 1.6em; text-indent: -1.6em; }
+.hero-id .shipped li::before { content: '→ '; color: var(--accent); }
+.hero-id .shipped b { color: var(--fg); font-weight: 500; }
+
+/* selected PRs inside a career card */
+.pr-list {
+  list-style: none; padding: 0; margin: 4px 0 14px;
+  display: grid; gap: 8px; font-size: 13px;
+}
+.pr-list li { display: grid; gap: 2px; }
+.pr-list a {
+  color: var(--accent); text-decoration: none;
+  border-bottom: 1px dashed var(--accent-d); justify-self: start;
+}
+.pr-list span { color: var(--fg-1); }
+
+/* phone fixes */
+@media (max-width: 760px) {
+  /* topbar grid track grew to the pill's width and pushed the page wide */
+  .topbar { grid-template-columns: minmax(0, 1fr) auto; }
+  /* the stamp sat on top of the headline */
+  .pitch .stamp { position: static; display: inline-block; margin-bottom: 14px; }
+  .hero-id .shipped { font-size: 12.5px; }
+}
+@media (max-width: 640px) {
+  /* section heads wrapped one word per line and overflowed */
+  .section-head { flex-wrap: wrap; row-gap: 2px; }
+  .section-head .sigil { white-space: nowrap; }
+  .section-head .meta { margin-left: 0; flex-basis: 100%; }
+}

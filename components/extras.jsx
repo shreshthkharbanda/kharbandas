@@ -6,6 +6,7 @@ import * as React from 'react';
 import { SectionHead, useReveal } from './sections';
 import { useVibe } from './vibe';
 import { EmailLink } from './EmailDialog';
+import { GITHUB_PRS, GITHUB_PROFILE, LINKEDIN, SELECTED_PRS } from './links';
 
 const CAREER = [
   {
@@ -25,12 +26,18 @@ const CAREER = [
   {
     employer: 'LiteLLM',
     year: '2026',
-    title: 'Agent identity for MCP',
-    subtitle: 'identity-aware access for production AI agents',
+    title: '140+ merged PRs in 10 weeks',
+    href: GITHUB_PRS,
+    visitLabel: 'every merged PR on github',
+    subtitle: 'agents write the code. i own the intent, the review, and the merge.',
     blurb:
-      'Pioneered agent identity with Okta and OAuth 2.0, so production AI agents get identity-aware access to MCP.',
-    stats: [],
-    stack: ['okta', 'oauth 2.0', 'mcp', 'agent identity'],
+      'I run coding agents on scoped work. I write what the change is for, review every diff, and own what ships. Five that show the work:',
+    prs: SELECTED_PRS,
+    stats: [
+      { n: '140+', l: 'merged into LiteLLM' },
+      { n: '10 wk', l: 'since i joined' },
+    ],
+    stack: ['coding agents', 'code review', 'open source'],
   },
   {
     employer: 'LiteLLM',
@@ -99,11 +106,11 @@ const CAREER = [
     href: 'https://aws.amazon.com/blogs/machine-learning/tailor-responsible-ai-with-new-safeguard-tiers-in-amazon-bedrock-guardrails/',
     subtitle: 'co-led the launch — engineering + research + product',
     blurb:
-      'Co-led the Standard Tier launch across Bedrock Guardrails alongside two other engineers, in partnership with research and product — unlocked massive improvements for customers. Per the public launch post: +15% harmful-content filtering recall, +30% recall on prompt-attack detection, +32% recall on denied topics, and 33–49% recall improvement vs. other commonly available solutions. Multilingual support across 14+ commonly used languages with 78%+ recall.',
+      'Co-led the Standard Tier launch with two other engineers, research, and product. Per the public launch post: +15% recall on harmful content, +30% on prompt attacks, +32% on denied topics, and 33–49% better recall than other common solutions. 60+ languages supported, with 78%+ recall across 14+ common languages.',
     stats: [
       { n: '+30%', l: 'recall · prompt attacks' },
       { n: '+32%', l: 'recall · denied topics' },
-      { n: '14+', l: 'languages w/ 78%+ recall' },
+      { n: '60+', l: 'languages supported' },
     ],
     stack: ['ml inference', 'cross-region', 'research × product', 'multilingual'],
   },
@@ -127,9 +134,9 @@ const CAREER = [
     href: 'https://www.tesla.com/support/certified-installers',
     subtitle: 'national web app — owned end-to-end',
     blurb:
-      'Led development of a new web app helping Tesla customers find certified solar / Powerwall installers near them. Owned end-to-end: backend through production launch. Live in 25+ markets, used by 25,000+ people a week.',
+      'Led development of a new web app helping Tesla customers find certified solar / Powerwall installers near them. Owned end-to-end: backend through production launch. Live in 25+ markets, used by 20,000+ people a week.',
     stats: [
-      { n: '25K+', l: 'weekly active users' },
+      { n: '20K+', l: 'weekly active users' },
       { n: '25+', l: 'markets' },
       { n: 'E2E', l: 'owned backend → launch' },
     ],
@@ -214,6 +221,16 @@ export function Career() {
                   </h3>
                   <b className="career-row-sub">{p.subtitle}</b>
                   <p className="career-row-blurb">{p.blurb}</p>
+                  {p.prs && (
+                    <ul className="pr-list">
+                      {p.prs.map((pr) => (
+                        <li key={pr.n}>
+                          <a href={pr.href} target="_blank" rel="noopener">#{pr.n} {pr.title} ↗</a>
+                          <span>{pr.what}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                   <div className="stack">
                     {p.stack.map((s) => <span key={s} className="tag">{s}</span>)}
                   </div>
@@ -232,7 +249,7 @@ export function Career() {
                   {p.href && (
                     <a className="proj-visit" href={p.href} target="_blank" rel="noopener">
                       <span className="kbd">↗</span>
-                      <span>visit {p.href.replace(/^https?:\/\//, '').replace(/\/$/, '')}</span>
+                      <span>{p.visitLabel || `visit ${p.href.replace(/^https?:\/\//, '').replace(/\/$/, '')}`}</span>
                     </a>
                   )}
                 </div>
@@ -249,13 +266,13 @@ const PROJECTS = [
   {
     file: 'projects/contour.ts',
     title: 'Contour',
-    subtitle: 'amazon had no coding agents, so i built the factory',
+    subtitle: 'a long-running agent, measured like a product',
     blurb:
-      'Amazon didn’t have coding agents. I didn’t wait for one. I started with Pi, built my own coding harness, and turned it into an in-house software and operations factory: a long-running agent that plans work, implements changes, reviews code, and investigates incidents, with persistent memory and structured code context. It started as a personal itch. 25+ engineers across 3 AWS teams ended up using it. PRs land 40% mergeable on the first revision.',
+      'Nobody asked me to build a coding agent. I built one anyway. I started with Pi, wrote my own harness, and turned it into a software and operations factory: it plans work, writes changes, reviews code, and investigates incidents, with persistent memory. 25+ engineers across 3 AWS teams used it. I tracked it like a product: first-revision mergeability, rounds to converge (~3), on-call triage time (30 → 7 min), and root-cause accuracy.',
     stats: [
       { n: '25+', l: 'engineers · 3 AWS teams' },
       { n: '~25h', l: 'per week saved per user' },
-      { n: '30→7m', l: 'on-call triage' },
+      { n: '40%', l: 'PRs mergeable on 1st revision' },
       { n: '85%', l: 'root-cause accuracy' },
     ],
     stack: ['pi', 'coding harness', 'agents', 'persistent memory', 'mcp'],
@@ -390,26 +407,26 @@ export function NextChapter() {
   useReveal(wrapRef);
   return (
     <section className="section" id="next" data-screen-label="next" ref={wrapRef}>
-      <SectionHead sectionId="next" num="07" sigil="$ cat" title="next.md" meta="product engineer · co-founder" />
+      <SectionHead sectionId="next" num="07" sigil="$ cat" title="next.md" meta="product engineer · AI agents" />
       <div className="pitch reveal">
         <div className="stamp">// LET’S TALK</div>
-        <h2>building with <em>the customer in the room</em>?</h2>
+        <h2>building <em>agents people rely on</em>?</h2>
         <p className="lead">
-          i’m a senior AI engineer at <b>LiteLLM</b>. i do my best work close
-          to the customer: talking directly, hearing the problem raw, and
-          pulling it back into the core product. if you’re building that way,
-          i want to hear about it.
+          i want to own an agent product end to end: talk to the users, ship
+          it, measure it, and bring what breaks back to the people improving
+          the model. if that’s your team, let’s talk.
         </p>
         <ul>
-          <li><b>product engineer</b> on a team where engineers talk to customers and own the outcome</li>
-          <li><b>technical co-founder</b> for a founder with a deep wedge — i’ll build the product, the feedback loop, and the early team</li>
-          <li><b>founding engineer</b> at a seed-/series-A team where the first ten hires set the company’s taste</li>
-          <li><b>any role with these properties</b>: direct customer contact, end-to-end ownership, shipping in under a week</li>
+          <li><b>product engineer on AI agents.</b> long-running work, real users, real stakes.</li>
+          <li><b>close to research.</b> what users hit should make the model better, not sit in a backlog.</li>
+          <li><b>end-to-end ownership.</b> scope it, build it, ship it, measure it.</li>
+          <li><b>direct user contact.</b> i want to hear the hesitation myself.</li>
         </ul>
         <div className="row">
           <EmailLink className="cta" subject="let's talk">📨 let’s talk</EmailLink>
           <a className="cta ghost" href="/resume">view résumé ↗</a>
-          <a className="cta ghost" href="https://linkedin.com/in/skharbanda" target="_blank" rel="noopener">linkedin ↗</a>
+          <a className="cta ghost" href={GITHUB_PRS} target="_blank" rel="noopener">github ↗</a>
+          <a className="cta ghost" href={LINKEDIN} target="_blank" rel="noopener">linkedin ↗</a>
           <span style={{ marginLeft: 'auto', color: 'var(--fg-2)', fontSize: 12 }}>
             currently in Seattle · open to relocation
           </span>
@@ -433,8 +450,10 @@ export function Contact() {
             <dd><a href="mailto:shreshthkharbanda1@gmail.com">shreshthkharbanda1@gmail.com</a></dd>
             <dt>résumé</dt>
             <dd><a href="/resume">resume ↗</a></dd>
+            <dt>github</dt>
+            <dd><a href={GITHUB_PROFILE} target="_blank" rel="noopener">github.com/shrey-berri ↗</a></dd>
             <dt>linkedin</dt>
-            <dd><a href="https://linkedin.com/in/skharbanda" target="_blank" rel="noopener">linkedin.com/in/skharbanda ↗</a></dd>
+            <dd><a href={LINKEDIN} target="_blank" rel="noopener">linkedin.com/in/skharbanda ↗</a></dd>
             <dt>web</dt>
             <dd><a href="https://kharbandas.com" target="_blank" rel="noopener">kharbandas.com ↗</a></dd>
             <dt>location</dt>
@@ -445,7 +464,7 @@ export function Contact() {
           <h3>say hi</h3>
           <div className="signal">
             <p style={{margin:'0 0 12px'}}>
-              just hit me up. no template, no filter. tell me what you’re building, what your customers keep asking for, or just send a meme.
+              no template. tell me what you’re building and what your users keep hitting.
             </p>
             <p style={{margin:0,color:'var(--fg-2)',fontSize:13}}>
               i reply fast.
@@ -508,26 +527,31 @@ export function MatrixRain({ onClose }) {
 }
 
 export function UnlockedManifesto({ onClose }) {
+  React.useEffect(() => {
+    const onKey = (e) => { if (e.key === 'Escape') onClose(); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [onClose]);
   return (
     <div className="unlocked" onClick={onClose}>
-      <div className="unlocked-card" onClick={(e) => e.stopPropagation()}>
+      <div className="unlocked-card" role="dialog" aria-modal="true" aria-label="hire me" onClick={(e) => e.stopPropagation()}>
         <button className="close" onClick={onClose} aria-label="close">✕</button>
-        <div className="stamp">// CLASSIFIED · ./next/co-founder.md</div>
-        <h3>here’s the truth.</h3>
+        <div className="stamp">// CLASSIFIED · ./next/hire-me.md</div>
+        <h3>here’s the short version.</h3>
         <p>
-          i’ve been operating like a founder since i was 17 — cold-calling
-          customers, shipping under deadline, eating the email at 1am. the
-          job titles since then have just been very well-paid apprenticeships.
+          i’ve been the engineer closest to the customer since i was 17.
+          cold calls to cafés. 50+ enterprise customers at AWS. 30+ at
+          LiteLLM.
         </p>
         <p>
-          if you’re building something where the customer is hard to win,
-          the technical bar is high, and the team is small enough to taste
-          — i want to know about it. cold email is great. so is 1am DM.
+          give me an agent product, real users, and a researcher down the
+          hall. i’ll ship it, measure it, and tell you exactly where the model
+          falls short.
         </p>
         <p style={{ color: 'var(--accent)' }}>
-          you have unlocked the hidden hire-me button.
+          you found the hidden hire-me button.
         </p>
-        <EmailLink className="cta" subject="co-founder"
+        <EmailLink className="cta" subject="hiring"
                    style={{ display:'inline-block', marginTop: 6 }}>
           📨 reach out
         </EmailLink>

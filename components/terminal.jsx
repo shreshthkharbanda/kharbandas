@@ -25,14 +25,11 @@ const FORTUNES = [
   'ship → learn → ship faster.',
   'code is cheap. knowing what to build is the job.',
   'the best spec is a customer on a call.',
-  'AI is just a database that hallucinates with confidence.',
   'observability is just hindsight you set up in advance.',
-  'taste is a function of taste, recursively.',
   'the road from prototype to production is paved with edge cases.',
   'every "temporary" solution is a permanent commitment in disguise.',
-  'naming things is hard. cache invalidation is harder. off-by-one errors are funny.',
-  'a well-placed README is worth a thousand stack overflow searches.',
-  'the user is always right, even when they\'re wrong about what they want.',
+  'an agent is only as good as the eval that tells you it\'s stuck.',
+  'the user is always right about the problem. rarely about the fix.',
   'shipping is the only feature that matters; everything else is implementation detail.',
 ];
 
@@ -77,6 +74,17 @@ function TermSpinner() {
       </svg>
     </span>
   );
+}
+
+const QUESTION_WORDS = new Set([
+  'who', 'what', 'whats', "what's", 'why', 'how', 'when', 'where', 'which',
+  'is', 'are', 'does', 'do', 'did', 'can', 'could', 'would', 'should', 'will',
+  'has', 'have', 'tell', 'describe', 'explain',
+]);
+function looksLikeQuestion(raw) {
+  const words = raw.trim().split(/\s+/);
+  if (raw.trim().endsWith('?')) return true;
+  return words.length >= 3 && QUESTION_WORDS.has(words[0].toLowerCase());
 }
 
 const VIBE_OPTS  = ['default', 'silicon-valley', 'friends', 'nyc'];
@@ -133,14 +141,14 @@ function makeCommands({ unlock, triggerMatrix, scrollTo, openLink, clear,
           row('secrets',     'catalogue of every hidden command + shell sim'),
           row('matrix',      'follow the violet rabbit'),
           row('autopilot',   'auto-tour of my career, claude-code style'),
-          row('sudo cofound','unlock the hidden hire-me note'),
+          row('sudo hire',   'unlock the hidden hire-me note'),
           row('fortune',     'a sharp one-liner about software'),
           row('cowsay <msg>','ask the cow'),
           row('man me',      'read my manpage'),
           row('top',         'what i\'m running on most cycles'),
           { t: 'dim',     s: '── keys ──────────────────────────────────────────────────' },
           { t: 'line',    s: '  tab — autocomplete · ↑/↓ — history · ⌘L / ctrl+L — clear' },
-          { t: 'dim',     s: 'AI: type `ask <your question>`. unknown commands won\'t auto-route.' },
+          { t: 'dim',     s: 'AI: type a question, or `ask <your question>`.' },
         ];
       };
 
@@ -157,8 +165,8 @@ function makeCommands({ unlock, triggerMatrix, scrollTo, openLink, clear,
             { t: 'dim',    s: 'usage: ask <question>' },
             { t: 'dim',    s: 'examples:' },
             { t: 'dim',    s: '  ask why should i hire you' },
-            { t: 'dim',    s: '  ask what was the hardest thing you shipped' },
-            { t: 'dim',    s: '  ask what kind of co-founder are you looking for' },
+            { t: 'dim',    s: '  ask what are your biggest gaps' },
+            { t: 'dim',    s: '  ask how did you measure contour' },
             { t: 'accent', s: 'rate limit: 25 ai calls per day per visitor.' },
           ];
         }
@@ -188,10 +196,11 @@ function makeCommands({ unlock, triggerMatrix, scrollTo, openLink, clear,
             s: '  ' + fmt(s),
             html: true,
           }));
+          const model = String(data?.model || '').replace(/^[^/]+\//, '').replace(/:free$/, '');
           const out = [
-            { t: 'accent', s: '✦ shreshth-gpt:' },
+            { t: 'accent', s: '✦ ask:' },
             ...lines,
-            { t: 'dim',    s: '  (this AI uses my bio + ships honest answers. for follow-ups → shreshthkharbanda1@gmail.com)' },
+            { t: 'dim',    s: `  (answers come from my bio${model ? ` · ${model}, a free model` : ''} · follow-ups → shreshthkharbanda1@gmail.com)` },
           ];
           if (data?.warning) {
             out.push({ t: 'warn', s: '  ⚠ ' + data.warning });
@@ -211,12 +220,11 @@ function makeCommands({ unlock, triggerMatrix, scrollTo, openLink, clear,
       desc: 'short intro',
       run: () => [
         { t: 'heading', s: 'shreshth kharbanda' },
-        { t: 'line', s: '  senior ai engineer @ litellm · ex-aws bedrock · ex-tesla · uw cs' },
-        { t: 'line', s: '  product engineer: talks to customers, feedback into the core product' },
-        { t: 'line', s: '  litellm: 30+ customer engagements · $1M+ in revenue' },
-        { t: 'line', s: '  aws: 50+ customers · launched agentcore guardrails' },
-        { t: 'line', s: '  contour: in-house coding + ops factory built on pi · 25+ aws engineers' },
-        { t: 'line', s: '  idea + design lead on stateful guardrails (re:invent)' },
+        { t: 'line', s: '  product engineer for AI agents · senior ai engineer @ litellm · ex-aws bedrock' },
+        { t: 'line', s: '  litellm: 30+ customer engagements · $1M+ in revenue · 140+ merged PRs in 10 weeks' },
+        { t: 'line', s: '  aws: launched agentcore guardrails 0 → 1 with 50+ customers' },
+        { t: 'line', s: '  aws: idea + design lead on stateful guardrails (re:invent)' },
+        { t: 'line', s: '  contour: a long-running coding + ops agent · 25+ engineers used it' },
         { t: 'accent', s: '  the engineer\'s role must evolve past code.' },
       ],
     },
@@ -255,6 +263,7 @@ function makeCommands({ unlock, triggerMatrix, scrollTo, openLink, clear,
         { t: 'line', s: '  email     shreshthkharbanda1@gmail.com' },
         { t: 'line', s: '  phone     (404) 510-6272' },
         { t: 'line', s: '  linkedin  linkedin.com/in/skharbanda' },
+        { t: 'line', s: '  github    github.com/shrey-berri' },
         { t: 'line', s: '  website   kharbandas.com' },
         { t: 'accent', s: '  prefer email. i reply fast.' },
       ],
@@ -331,7 +340,7 @@ function makeCommands({ unlock, triggerMatrix, scrollTo, openLink, clear,
         if (/secret/.test(file)) {
           return [
             { t: 'crit', s: 'permission denied. (this folder doesn\'t cat.)' },
-            { t: 'dim',  s: '  but try: `secrets` for the catalogue · or `sudo cofound` to unlock the manifesto.' },
+            { t: 'dim',  s: '  but try: `secrets` for the catalogue · or `sudo hire` to unlock the note.' },
           ];
         }
         return [{ t: 'crit', s: `cat: ${file}: no such file. try \`ls\`.` }];
@@ -341,15 +350,15 @@ function makeCommands({ unlock, triggerMatrix, scrollTo, openLink, clear,
       desc: 'priv',
       run: (args) => {
         const sub = (args[0] || '').toLowerCase();
-        if (sub === 'cofound' || sub === 'co-found' || sub === 'cofounder') {
+        if (['hire', 'hire-me', 'cofound', 'co-found', 'cofounder'].includes(sub)) {
           unlock();
           return [
             { t: 'warn',   s: '[sudo] authenticating intent ...' },
-            { t: 'ok',     s: '[sudo] match found: founder-track engineer.' },
-            { t: 'accent', s: 'unlocking ./next/co-founder.md ...' },
+            { t: 'ok',     s: '[sudo] match found: product engineer.' },
+            { t: 'accent', s: 'unlocking ./next/hire-me.md ...' },
           ];
         }
-        return [{ t: 'crit', s: 'sudo: command unknown. try `sudo cofound`.' }];
+        return [{ t: 'crit', s: 'sudo: command unknown. try `sudo hire`.' }];
       },
     },
     secrets: {
@@ -360,11 +369,11 @@ function makeCommands({ unlock, triggerMatrix, scrollTo, openLink, clear,
         { t: 'line',    s: '  fortune        — a sharp one-liner about software' },
         { t: 'line',    s: '  cowsay <msg>   — the cow says what you tell her to' },
         { t: 'line',    s: '  top            — what i\'m running on most cycles' },
-        { t: 'line',    s: '  nvidia-smi     — gpus available for sale' },
+        { t: 'line',    s: '  nvidia-smi     — check my gpus' },
         { t: 'line',    s: '  man me         — read the manpage' },
         { t: 'line',    s: '  matrix         — follow the violet rabbit' },
         { t: 'line',    s: '  autopilot      — claude-code style auto-tour' },
-        { t: 'line',    s: '  sudo cofound   — unlock the hidden hire-me note' },
+        { t: 'line',    s: '  sudo hire      — unlock the hidden hire-me note' },
         { t: 'dim',     s: '── shell sim ─────────────────────────────────────────────' },
         { t: 'line',    s: '  vim · :q · :wq · :q! · nano · emacs' },
         { t: 'line',    s: '  rm · rm-rf · sudo_rm · sandwich · cd · pwd · ls · date' },
@@ -544,7 +553,7 @@ function makeCommands({ unlock, triggerMatrix, scrollTo, openLink, clear,
         { t: 'line',    pre: true, s: '  001  shreshth   97.3  62.1  2y364d  ship_things' },
         { t: 'line',    pre: true, s: '  002  shreshth   88.4  44.0  2y180d  customer_obsession' },
         { t: 'line',    pre: true, s: '  003  shreshth   71.0  28.8  365d    contour-agent' },
-        { t: 'line',    pre: true, s: '  004  shreshth   62.9  19.2  120d    cofounder.search' },
+        { t: 'line',    pre: true, s: '  004  shreshth   62.9  19.2  120d    next-role.search' },
         { t: 'line',    pre: true, s: '  005  caffeine   58.0   3.4    ∞     coffee --refill' },
         { t: 'dim',     s: '  ... 47 hidden processes' },
       ],
@@ -576,14 +585,13 @@ function makeCommands({ unlock, triggerMatrix, scrollTo, openLink, clear,
             { t: 'line',    s: '       shreshth — product engineer; ships fast' },
             { t: 'line',    s: '' },
             { t: 'line',    s: 'SYNOPSIS' },
-            { t: 'line',    pre: true, s: '       shreshth [--product-engineer | --cofound] [--customer <CUSTOMER>]' },
+            { t: 'line',    pre: true, s: '       shreshth [--product-engineer] [--agents] [--customer <CUSTOMER>]' },
             { t: 'line',    s: '' },
             { t: 'line',    s: 'DESCRIPTION' },
-            { t: 'line',    s: '       Senior AI Engineer at LiteLLM. Ex-AWS Bedrock. Believes the' },
-            { t: 'line',    s: '       engineer\'s role must evolve past code. Product engineer: talks' },
-            { t: 'line',    s: '       to customers, feeds them into the core product. Launched AWS' },
-            { t: 'line',    s: '       AgentCore Guardrails. Built Contour.' },
-            { t: 'line',    s: '       Founded JoDi.' },
+            { t: 'line',    s: '       Product engineer for AI agents. Senior AI Engineer at LiteLLM.' },
+            { t: 'line',    s: '       Ex-AWS Bedrock. Talks to users, ships the product, measures' },
+            { t: 'line',    s: '       whether it worked. Launched AWS AgentCore Guardrails. Built' },
+            { t: 'line',    s: '       Contour. Founded JoDi.' },
             { t: 'line',    s: '' },
             { t: 'line',    s: 'OPTIONS' },
             { t: 'line',    pre: true, s: '       -hire        the only option' },
@@ -602,12 +610,12 @@ function makeCommands({ unlock, triggerMatrix, scrollTo, openLink, clear,
       run: (args) => {
         const sub = (args[0] || '').toLowerCase();
         const pkg = (args[1] || '').toLowerCase();
-        if (sub !== 'install' && sub !== 'i') return [{ t: 'dim', s: 'try: npm install founder' }];
+        if (sub !== 'install' && sub !== 'i') return [{ t: 'dim', s: 'try: npm install product-engineer' }];
         return [
           { t: 'dim',    s: 'npm WARN deprecated job-titles@1.x — use real-impact@latest instead' },
-          { t: 'dim',    s: `npm install ${pkg || 'founder'}` },
+          { t: 'dim',    s: `npm install ${pkg || 'product-engineer'}` },
           { t: 'line',   s: 'added 1 package in 0.3s' },
-          { t: 'accent', s: `+ ${pkg || 'founder'}@1.0.0` },
+          { t: 'accent', s: `+ ${pkg || 'product-engineer'}@1.0.0` },
           { t: 'dim',    s: 'audit: 0 vulnerabilities — but 1 strong opinion detected.' },
         ];
       },
@@ -633,16 +641,16 @@ function makeCommands({ unlock, triggerMatrix, scrollTo, openLink, clear,
       desc: '',
       run: (args) => {
         const sub = (args[0] || '').toLowerCase();
-        if (sub === 'get' && (args[1] === 'pods' || args[1] === 'founders')) {
+        if (sub === 'get' && args[1] === 'pods') {
           return [
             { t: 'dim',  pre: true, s: 'NAME                       READY   STATUS    RESTARTS   AGE' },
             { t: 'line', pre: true, s: 'shreshth-engineer-7d8f4    1/1     Running   2          2y364d' },
             { t: 'line', pre: true, s: 'contour-agent-9b22         1/1     Running   0          365d' },
             { t: 'line', pre: true, s: 'atma-bot-prod              1/1     Running   1          200d' },
-            { t: 'line', pre: true, s: 'cofounder-search           0/1     Pending   ∞          NEW' },
+            { t: 'line', pre: true, s: 'next-role                  0/1     Pending   0          NEW' },
           ];
         }
-        return [{ t: 'dim', s: 'usage: kubectl get pods (or founders)' }];
+        return [{ t: 'dim', s: 'usage: kubectl get pods' }];
       },
     },
 
@@ -653,7 +661,7 @@ function makeCommands({ unlock, triggerMatrix, scrollTo, openLink, clear,
         if (sub === 'blame') return [{ t: 'accent', s: 'on line 1: you. (you\'d blame yourself too.)' }];
         if (sub === 'push') return [{ t: 'warn', s: 'remote: this is your portfolio. i\'m not letting you ruin it.' }];
         if (sub === 'commit') return [{ t: 'ok', s: 'commit a7f2cd1 — feat(life): ship faster.' }];
-        if (sub === 'status') return [{ t: 'line', s: 'on branch: founder-track\nuntracked: opportunities/' }];
+        if (sub === 'status') return [{ t: 'line', s: 'on branch main · untracked: next-role/' }];
         return [{ t: 'dim', s: 'try: git blame · git push · git commit · git status' }];
       },
     },
@@ -680,7 +688,7 @@ function makeCommands({ unlock, triggerMatrix, scrollTo, openLink, clear,
       desc: '',
       run: () => {
         window.dispatchEvent(new CustomEvent('__email_compose', { detail: {
-          subject: 'Product engineer or co-founder',
+          subject: 'product engineer role',
           body: '',
         }}));
         return [
@@ -834,7 +842,7 @@ export function HeroTerminal({ tweaks, setTweak, onVibe, onMatrix, onUnlock, boo
     ];
     let i = 0;
     const tick = () => {
-      if (i >= boot.length) { setBooting(false); inputRef.current?.focus(); return; }
+      if (i >= boot.length) { setBooting(false); return; }
       const entry = boot[i];
       if (entry) setLines((prev) => [...prev, entry]);
       i++;
@@ -844,6 +852,14 @@ export function HeroTerminal({ tweaks, setTweak, onVibe, onMatrix, onUnlock, boo
     return () => clearTimeout(start);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // Focus the prompt once it exists. preventScroll so the page doesn't jump;
+  // skipped on touch screens so the keyboard doesn't pop up on load.
+  React.useEffect(() => {
+    if (booting) return;
+    if (window.matchMedia('(hover: none)').matches) return;
+    inputRef.current?.focus({ preventScroll: true });
+  }, [booting]);
 
   React.useEffect(() => {
     const el = bodyRef.current;
@@ -900,9 +916,11 @@ export function HeroTerminal({ tweaks, setTweak, onVibe, onMatrix, onUnlock, boo
       } catch (e) {
         append([{ t: 'crit', s: 'error: ' + (e?.message || String(e)) }]);
       }
+    } else if (looksLikeQuestion(trimmed)) {
+      // The welcome text promises "just type any question". Questions go to
+      // the AI; typos still get "command not found".
+      append(await commands.ask.run(trimmed.split(/\s+/)));
     } else {
-      // Unknown command: do NOT silently invoke the AI. Show the standard
-      // "not found" + a hint that `ask <q>` is the explicit AI entrypoint.
       append([
         { t: 'crit', s: `command not found: ${name}` },
         { t: 'dim',  s: '  try `help` to see what i can do. or `ask <your question>` to talk to the AI.' },

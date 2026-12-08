@@ -1,9 +1,21 @@
 import './globals.css';
 
+const TITLE = 'shreshth kharbanda — product engineer for AI agents';
+const DESCRIPTION =
+  'Product engineer for AI agents. Senior AI engineer at LiteLLM, ex-AWS Bedrock. Built Contour, a long-running coding agent 25+ engineers used. Launched AWS AgentCore Guardrails.';
+
 export const metadata = {
-  title: 'shreshth kharbanda — product engineer · ai infrastructure · co-founder',
-  description:
-    'Shreshth Kharbanda — senior AI engineer at LiteLLM, ex-AWS Bedrock. Product engineer: talks to customers directly and brings their feedback into the core product.',
+  metadataBase: new URL('https://kharbandas.com'),
+  title: TITLE,
+  description: DESCRIPTION,
+  openGraph: {
+    title: TITLE,
+    description: DESCRIPTION,
+    url: 'https://kharbandas.com',
+    siteName: 'kharbandas.com',
+    type: 'website',
+  },
+  twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
 };
 
 export default function RootLayout({ children }) {

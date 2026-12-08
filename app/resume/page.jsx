@@ -150,6 +150,8 @@ export default function ResumePage() {
             <a href="https://kharbandas.com" target="_blank" rel="noopener">kharbandas.com</a>
             <span className="sep">·</span>
             <a href="https://linkedin.com/in/skharbanda" target="_blank" rel="noopener">linkedin.com/in/skharbanda/</a>
+            <span className="sep">·</span>
+            <a href="https://github.com/shrey-berri" target="_blank" rel="noopener">github.com/shrey-berri</a>
           </div>
         </header>
 
