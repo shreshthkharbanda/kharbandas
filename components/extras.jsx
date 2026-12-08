@@ -88,7 +88,7 @@ const CAREER = [
     title: 'Stateful guardrails',
     subtitle: 'my idea · I led the design · announced at re:Invent',
     blurb:
-      'Had the idea for stateful guardrails and led their design, from first pitch to the re:Invent announcement.',
+      'Had the idea for stateful guardrails and led the design. Announced at re:Invent.',
     stats: [],
     stack: ['guardrails', 'agent safety', 'design lead', 're:invent'],
   },
@@ -393,7 +393,7 @@ export function NextChapter() {
       <SectionHead sectionId="next" num="07" sigil="$ cat" title="next.md" meta="product engineer · co-founder" />
       <div className="pitch reveal">
         <div className="stamp">// LET’S TALK</div>
-        <h2>building something <em>customers actually want</em>?</h2>
+        <h2>building with <em>the customer in the room</em>?</h2>
         <p className="lead">
           i’m a senior AI engineer at <b>LiteLLM</b>. i do my best work close
           to the customer: talking directly, hearing the problem raw, and
@@ -401,10 +401,10 @@ export function NextChapter() {
           i want to hear about it.
         </p>
         <ul>
-          <li><b>product engineer</b> on a team where engineers talk to customers and own outcomes, not tickets</li>
+          <li><b>product engineer</b> on a team where engineers talk to customers and own the outcome</li>
           <li><b>technical co-founder</b> for a founder with a deep wedge — i’ll build the product, the feedback loop, and the early team</li>
           <li><b>founding engineer</b> at a seed-/series-A team where the first ten hires set the company’s taste</li>
-          <li><b>any role with these properties</b>: real customer contact, ownership end-to-end, distance-to-impact &lt; 1 week, AI-leveraged</li>
+          <li><b>any role with these properties</b>: direct customer contact, end-to-end ownership, shipping in under a week</li>
         </ul>
         <div className="row">
           <EmailLink className="cta" subject="let's talk">📨 let’s talk</EmailLink>

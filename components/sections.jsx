@@ -97,22 +97,22 @@ export function Thesis() {
         <div className="stamp">// HOW I WORK</div>
         <h2 style={{ maxWidth: '28ch' }}>coding was never <em>the job</em>.</h2>
         <p className="lead">
-          code is getting cheap. models write a lot of it now. good. the hard
-          part of software was never typing. it’s knowing what to build, for
-          whom, and whether it worked.
+          code is getting cheap. models write a lot of it now. the hard part
+          of software was never typing. it’s knowing what to build, for whom,
+          and whether it worked.
         </p>
         <p className="lead">
-          so the engineer’s role has to evolve past code. some will grow
+          so the engineer’s role must evolve past code. some will grow
           toward research. i grew toward product. my sweet spot is <b>product
           engineering</b>: talking to customers directly, bringing what i hear
           into the core product, and being the product manager and the
           software engineer at the same time.
         </p>
         <ul>
-          <li><b>talk to the customer.</b> directly. you hear the hesitation before you hear the requirement.</li>
-          <li><b>bring feedback into the core product.</b> every call and every “this is weird” shapes the roadmap. it doesn’t sit in a backlog.</li>
-          <li><b>be the PM and the engineer.</b> one person holds the problem and the solution, so nothing gets lost between deciding and building.</li>
-          <li><b>own the outcome.</b> done isn’t “merged.” done is the customer’s problem getting smaller.</li>
+          <li><b>talk to the customer yourself.</b> you hear the hesitation before you hear the requirement.</li>
+          <li><b>bring feedback into the core product.</b> every call changes what you build next. none of it sits in a backlog.</li>
+          <li><b>be the PM and the engineer.</b> decide what to build, then build it. the problem and the solution stay in one head.</li>
+          <li><b>own the outcome.</b> done isn’t “merged.” done is the customer’s problem solved.</li>
         </ul>
         <div className="row">
           <span style={{ color: 'var(--fg-2)', fontSize: 13 }}>
@@ -272,12 +272,12 @@ export function OriginStory() {
             </p>
             <p>
               now i’m a <b>senior AI engineer at LiteLLM</b>. same instinct.
-              <b> 30+ customer engagements</b>, scoping, architecting, and
-              building multi-auth MCP infrastructure: <b>$1M+ in revenue</b>.
-              spend analytics <b>35× faster</b> (52s → 1.5s). MCP gateway
-              caching that made tool discovery <b>8× faster</b> and cut
-              upstream requests 80%. agent identity with Okta and OAuth 2.0.
-              real-time voice AI over WebSockets.
+              <b>30+ customer engagements</b>, <b>$1M+ in revenue</b>, building
+              multi-auth MCP infrastructure. i also shipped spend analytics
+              <b>35× faster</b> (52s → 1.5s), MCP gateway caching (<b>8×</b>
+              faster tool discovery, 80% fewer upstream requests), agent
+              identity with Okta and OAuth 2.0, and real-time voice AI over
+              WebSockets.
             </p>
             <p>
               amazon didn’t have coding agents. so i built one. i started with
@@ -290,11 +290,10 @@ export function OriginStory() {
             </p>
             <p>
               the through-line: a café at 17, an installer finder at tesla,
-              50+ customers at AWS, 30+ at LiteLLM. i like being close to the
-              people i’m building for. that’s where the best software comes
-              from, and i think it’s where engineering is headed. if you’re
-              building that way, as a <em>product engineer</em> or <em>technical
-              co-founder</em>, say hi.
+              50+ customers at AWS, 30+ at LiteLLM. i do my best work close to
+              the people i’m building for. that’s where the best software comes
+              from, and it’s where engineering is headed. building that way?
+              i’d like to hear about it.
             </p>
           </div>
         </div>
@@ -310,7 +309,7 @@ const COMMITS = [
     author: 'litellm · senior ai engineer', when: 'sep 2026 → present',
     where: '',
     body: [
-      'Senior AI Engineer. Product engineering in the literal sense: talk to the customer, scope the problem, then build it into the platform.',
+      'Senior AI Engineer. I talk to the customer, scope the problem, and build the solution into the platform: product manager and engineer in one seat.',
       'Drove **$1M+ in revenue** through **30+ customer engagements**, scoping, architecting, and building multi-auth MCP infrastructure.',
       'Spearheaded a spend analytics overhaul in PostgreSQL: queries **35× faster**, latency down **97%** (52s → 1.5s). Launched MCP gateway caching: tool discovery **8× faster**, upstream requests down **80%**.',
       'Pioneered agent identity with Okta and OAuth 2.0, enabling identity-aware access to MCP for production AI agents. Launched real-time voice AI infrastructure over WebSockets with secure streaming, RBAC, and billing.',

@@ -217,7 +217,7 @@ function makeCommands({ unlock, triggerMatrix, scrollTo, openLink, clear,
         { t: 'line', s: '  aws: 50+ customers · launched agentcore guardrails' },
         { t: 'line', s: '  contour: in-house coding + ops factory built on pi · 25+ aws engineers' },
         { t: 'line', s: '  idea + design lead on stateful guardrails (re:invent)' },
-        { t: 'accent', s: '  the engineer\'s role has to evolve past code.' },
+        { t: 'accent', s: '  the engineer\'s role must evolve past code.' },
       ],
     },
     thesis: {
@@ -320,7 +320,7 @@ function makeCommands({ unlock, triggerMatrix, scrollTo, openLink, clear,
             { t: 'heading', s: 'thesis.md' },
             { t: 'line', s: '  code is getting cheap. the hard part was never typing.' },
             { t: 'line', s: '  it\'s knowing what to build, for whom, and whether it worked.' },
-            { t: 'accent', s: '  the role has to evolve past code. mine is product engineering: PM + SWE in one.' },
+            { t: 'accent', s: '  the role must evolve past code. mine is product engineering: PM + SWE in one.' },
             { t: 'dim', s: '  → `thesis` to jump to the full version.' },
           ];
         }

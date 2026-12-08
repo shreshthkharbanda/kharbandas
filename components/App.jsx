@@ -294,7 +294,7 @@ function HeroIdentity() {
           <div className="hero-vibe-tag">{flavor.heroSub}</div>
         )}
         <p className="sub">
-          senior AI engineer @ LiteLLM. ex-AWS Bedrock. i think the engineer’s role has to evolve past code.
+          senior AI engineer @ LiteLLM. ex-AWS Bedrock. the engineer’s role must evolve past code.
           <br /><br />
           i found my sweet spot in <span style={{color:'var(--fg)'}}>product engineering</span>: talking to customers directly, bringing their feedback into the core product, and being the product manager and the software engineer at once.
         </p>
